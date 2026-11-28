@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Armel Izere — Ingénieur · Agents IA &amp; solutions numériques sur mesure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --bg2:#ffffff; --ink:#13211b; --muted:#5b6b62; --line:#e2ddd0;
+  --green:#0c4a34; --green2:#0f6b4a; --wa:#1faa59; --wa-dark:#128c4a;
+  --brass:#c19a3f; --brass-soft:#f3e8c8; --card:#ffffff; --soft:#eef3ee;
+  --phone:#0b1410; --bubble-in:#ffffff; --bubble-out:#d9f8cf;
+  --shadow:0 20px 50px rgba(12,74,52,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1310; --bg2:#121a16; --ink:#eef0e8; --muted:#a7b3a9; --line:#26332b; --card:#151f1a; --soft:#18241e; --bubble-in:#1e2b24; --bubble-out:#14532d; --shadow:0 20px 50px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+button,[role="button"],summary,a.btn{min-height:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green2)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--brass);display:inline-block}
+@media (prefers-color-scheme: dark){.eyebrow{color:#7fd1a8}}
+
+/* HERO */
+.hero{padding:28px 0 56px;background:radial-gradient(900px 500px at 85% -10%, rgba(31,170,89,.18), transparent 60%), linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.06em}
+.brand-mark{width:42px;height:42px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-size:1.05rem}
+.brand small{display:block;font-weight:600;letter-spacing:0;color:var(--muted);font-size:.78rem}
+.top-cta{font-size:.9rem;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:10px 16px;border-radius:999px;white-space:nowrap}
+.hero-grid{display:grid;gap:40px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+.hero-copy p.lead{font-size:1.18rem;color:var(--muted);margin-top:18px;max-width:34rem}
+.hero-copy p.lead strong{color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 22px;font-size:1rem;border:0;cursor:pointer}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 28px rgba(31,170,89,.35)}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero-notes{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.88rem;color:var(--muted);font-weight:600}
+.hero-notes span::before{content:"✓ ";color:var(--green2);font-weight:800}
+
+/* PHONE */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:min(360px,92vw);background:var(--phone);border-radius:36px;padding:10px;box-shadow:var(--shadow)}
+.screen{background:#ece5dd;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+@media (prefers-color-scheme: dark){.screen{background:#0e1712}}
+.wa-head{background:#075e54;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:50%;background:#fff;color:#075e54;display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque"}
+.wa-head b{display:block;line-height:1.2;font-size:.98rem}
+.wa-head span{font-size:.78rem;opacity:.85}
+.chat{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.msg{max-width:82%;padding:9px 11px 6px;border-radius:10px;font-size:.88rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.msg.show{opacity:1;transform:none}
+.msg.in{align-self:flex-start;background:var(--bubble-in);color:#111;border-top-left-radius:2px}
+.msg.out{align-self:flex-end;background:var(--bubble-out);color:#111;border-top-right-radius:2px}
+@media (prefers-color-scheme: dark){.msg.in,.msg.out{color:#eef0e8}}
+.msg time{display:block;text-align:right;font-size:.68rem;opacity:.55;margin-top:3px}
+.msg.sys{align-self:center;background:#fdf3c6;color:#5b4a00;max-width:92%;text-align:center;font-size:.78rem;font-weight:600;border-radius:8px}
+@media (prefers-color-scheme: dark){.msg.sys{background:#3a3413;color:#f3e8c8}}
+.replay{font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:11px 20px;cursor:pointer}
+.phone-caption{font-size:.85rem;color:var(--muted);text-align:center;max-width:22rem}
+
+/* SECTIONS */
+section{padding:64px 0}
+.section-head{max-width:42rem;margin-bottom:32px}
+.section-head p{color:var(--muted);margin-top:12px;font-size:1.05rem}
+.problem{background:var(--green);color:#eef5f0}
+.problem .eyebrow{color:#f0d48a}
+.problem h2{color:#fff}
+.problem-grid{display:grid;gap:16px;margin-top:8px}
+@media(min-width:800px){.problem-grid{grid-template-columns:repeat(3,1fr)}}
+.p-card{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;background:rgba(255,255,255,.06)}
+.p-card .big{font-family:"Bricolage Grotesque";font-size:2rem;font-weight:800;color:#f0d48a;line-height:1}
+.p-card p{margin-top:10px;color:#d7e6dc;font-size:.97rem}
+.problem .closing{margin-top:26px;font-size:1.12rem;font-weight:600;color:#fff;max-width:44rem}
+
+.features{display:grid;gap:14px}
+@media(min-width:700px){.features{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.features{grid-template-columns:repeat(3,1fr)}}
+.f-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.f-ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.25rem;margin-bottom:14px}
+.f-card p{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+.steps{display:grid;gap:16px;counter-reset:step}
+@media(min-width:850px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+.step-num{font-family:"Bricolage Grotesque";font-size:2.6rem;font-weight:800;color:var(--brass);line-height:1}
+.step .tag{display:inline-block;margin-top:10px;background:var(--brass-soft);color:#6b5310;font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:999px}
+@media (prefers-color-scheme: dark){.step .tag{color:#f0d48a;background:#33300f}}
+.step p{color:var(--muted);margin-top:8px;font-size:.96rem}
+
+/* PROFILE */
+.profile-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.profile-card{display:grid;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+@media(min-width:850px){.profile-card{grid-template-columns:300px 1fr;gap:40px}}
+.profile-id{text-align:center}
+.profile-photo{width:180px;height:180px;margin:0 auto;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:3.4rem;letter-spacing:.02em;box-shadow:var(--shadow)}
+.profile-id h3{font-size:1.5rem;margin-top:18px}
+.profile-role{color:var(--green2);font-weight:700;font-size:.95rem;margin-top:4px}
+.profile-loc{color:var(--muted);font-size:.9rem;margin-top:6px}
+.profile-body p{color:var(--muted);font-size:1rem}
+.profile-body p+p{margin-top:12px}
+.profile-body p strong{color:var(--ink)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.skills span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:600}
+.profile-points{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+@media(min-width:700px){.profile-points{grid-template-columns:1fr 1fr}}
+.profile-points li{font-size:.95rem;padding-left:26px;position:relative}
+.profile-points li::before{content:"✓";position:absolute;left:0;color:var(--green2);font-weight:800}
+.profile-points li b{display:block}
+.profile-points li span{color:var(--muted);font-size:.9rem}
+.sol-link{display:inline-block;margin-top:10px;font-weight:700;color:var(--green2);text-decoration:none}
+.sol-link:hover{text-decoration:underline}
+
+/* PRICING */
+.pricing-sec{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price-grid{display:grid;gap:18px}
+@media(min-width:850px){.price-grid{grid-template-columns:1.1fr .9fr;align-items:stretch}}
+.price-main{background:var(--green);color:#fff;border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.price-main::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(240,212,138,.16)}
+.badge{display:inline-block;background:#f0d48a;color:#3d2f00;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.price-row{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;position:relative;z-index:1}
+.price-row .amount{font-family:"Bricolage Grotesque";font-size:2.6rem;font-weight:800;line-height:1}
+.price-row .amount s{font-size:1.3rem;opacity:.55;font-weight:600;margin-right:8px}
+.price-row label{font-size:.85rem;opacity:.85;font-weight:600;display:block;margin-bottom:6px}
+.price-main ul{margin:20px 0 0;padding:0;list-style:none;position:relative;z-index:1}
+.price-main li{padding:7px 0;border-top:1px solid rgba(255,255,255,.16);font-size:.97rem}
+.price-main li::before{content:"✓ ";color:#f0d48a;font-weight:800}
+.price-side{display:flex;flex-direction:column;gap:18px}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.mini-card .amount{font-family:"Bricolage Grotesque";font-size:1.9rem;font-weight:800}
+.mini-card .amount s{font-size:1.05rem;color:var(--muted);margin-right:6px}
+.mini-card p{color:var(--muted);font-size:.93rem;margin-top:6px}
+.free-card{border:1.5px dashed var(--brass);background:var(--brass-soft);border-radius:18px;padding:22px;color:#4a3a05}
+@media (prefers-color-scheme: dark){.free-card{color:#f3e8c8;background:#26230c}}
+.free-card p{font-size:.95rem;margin-top:4px;opacity:.9}
+
+/* FAQ */
+.faq{max-width:760px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;font-weight:700;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--green2);font-weight:400;flex:none}
+details[open ] summary::after{content:"−"}
+details p{padding:0 20px 18px;color:var(--muted);font-size:.96rem}
+
+/* FINAL */
+.final{background:var(--phone);color:#fff;border-radius:26px;padding:40px 28px;text-align:center}
+.final h2{color:#fff}
+.final p{color:#c9d6cd;margin:14px auto 0;max-width:36rem}
+.final .btn{margin-top:26px}
+.final .who{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:.92rem;color:#a9bcb0;text-align:left;max-width:44rem;margin-left:auto;margin-right:auto}
+.final .who strong{color:#fff}
+footer{padding:28px 0 40px;font-size:.86rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.msg{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><span>ARMEL IZERE<small>Ingénieur · Agents IA &amp; logiciels sur mesure</small></span></div>
+      <a class="top-cta" href="#tarifs">Voir les tarifs</a>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Armel Izere · Ingénieur</span>
+        <h1 style="margin-top:14px">Je construis des solutions numériques qui travaillent pour vous.</h1>
+        <p class="lead">Je suis <strong>Armel Izere, ingénieur</strong>. Je conçois des agents IA, des sites web et des logiciels sur mesure pour les restaurants, les commerces et les entreprises de services. Ma solution phare : <strong>votre employé WhatsApp qui ne dort jamais</strong> — il répond à vos clients en quelques secondes, 24&nbsp;h/24 et 7&nbsp;j/7, avec votre menu, vos prix et vos horaires, prend les commandes et les réservations, et vous retrouvez tout dans un récapitulatif clair, sans avoir touché votre téléphone.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20veux%20ma%20d%C3%A9monstration%20gratuite%20avec%20mon%20menu." target="_blank" rel="noopener">💬 Demander ma démo gratuite</a>
+          <a class="btn btn-ghost" href="#demo">Voir la démo ↓</a>
+        </div>
+        <div class="hero-notes"><span>Démonstration gratuite</span><span>Sans engagement</span><span>Votre numéro conservé</span></div>
+      </div>
+
+      <div class="phone-wrap" id="demo">
+        <div class="phone" aria-label="Exemple de conversation WhatsApp avec l'agent">
+          <div class="screen">
+            <div class="wa-head"><span class="avatar">R</span><span><b>Votre restaurant</b><span>en ligne · répond tout de suite</span></span></div>
+            <div class="chat" id="chat">
+              <div class="msg in">Bonsoir, vous livrez ce soir ? Je voudrais un poulet braisé et un attiéké poisson.<time>23:12</time></div>
+              <div class="msg out">Bonsoir et bienvenue ! Oui, nous livrons jusqu'à 23 h 30. Le poulet braisé est à 15 € et l'attiéké poisson à 18 €. Je vous prépare les deux ?<time>23:12 ✓✓</time></div>
+              <div class="msg in">Oui. Pour 20 h demain plutôt, à emporter.<time>23:13</time></div>
+              <div class="msg out">C'est noté : 1 poulet braisé + 1 attiéké poisson, à emporter demain à 20 h. Au nom de… ?<time>23:13 ✓✓</time></div>
+              <div class="msg sys">📋 Récapitulatif envoyé au patron : commande confirmée pour demain 20 h — sans qu'il ait touché son téléphone.</div>
+            </div>
+          </div>
+        </div>
+        <button class="replay" id="replay" type="button">↻ Rejouer la conversation</button>
+        <p class="phone-caption">Exemple de démonstration, avec les prix d'un menu type. Le vôtre utilisera votre vrai menu et vos vrais prix.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="problem" style="padding-top:56px">
+  <div class="wrap">
+    <span class="eyebrow">Le problème</span>
+    <h2 style="margin-top:12px">Un message sans réponse,<br>c'est une commande perdue.</h2>
+    <div class="problem-grid" style="margin-top:28px">
+      <div class="p-card"><div class="big">Le soir</div><p>Vos clients vous écrivent le soir et la nuit — exactement quand vous ne pouvez pas répondre.</p></div>
+      <div class="p-card"><div class="big">En service</div><p>Vous êtes en cuisine, en salle, avec un client en face. WhatsApp attend… et le client aussi.</p></div>
+      <div class="p-card"><div class="big">2 heures</div><p>Un message sans réponse pendant 2 heures, c'est une commande partie chez le concurrent.</p></div>
+    </div>
+    <p class="closing">Vous ne pouvez pas être partout à la fois. Votre employé WhatsApp, si — il veille sur vos messages pendant que vous travaillez, et pendant que vous dormez.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ce qu'il fait pour vous</span>
+      <h2 style="margin-top:12px">Construit sur mesure pour votre établissement</h2>
+      <p>Pas un robot générique : un employé formé sur votre menu, vos prix et vos règles, qui travaille sur votre numéro WhatsApp professionnel.</p>
+    </div>
+    <div class="features">
+      <div class="f-card"><div class="f-ico">⚡</div><h3>Réponse en quelques secondes</h3><p>24 h/24 et 7 j/7, en français impeccable — et en anglais si besoin.</p></div>
+      <div class="f-card"><div class="f-ico">🍽️</div><h3>Votre menu, vos prix</h3><p>Il présente votre menu avec vos prix, vos plats du jour et vos horaires.</p></div>
+      <div class="f-card"><div class="f-ico">🧾</div><h3>Commandes à emporter</h3><p>Il prend la commande complète, la confirme au client et vous la transmet.</p></div>
+      <div class="f-card"><div class="f-ico">📅</div><h3>Réservations</h3><p>Nombre de personnes, heure, nom, téléphone : il note tout, proprement.</p></div>
+      <div class="f-card"><div class="f-ico">📋</div><h3>Récapitulatif clair</h3><p>Vous recevez un résumé de tout ce qui s'est passé — commandes, réservations, demandes.</p></div>
+      <div class="f-card"><div class="f-ico">🤝</div><h3>Il sait passer la main</h3><p>Dès qu'une question dépasse son rôle, il vous transmet la conversation. Vous pouvez reprendre la main à tout moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="profile-sec" id="profil">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Votre ingénieur</span>
+      <h2 style="margin-top:12px">Un interlocuteur unique, du premier message à la mise en service</h2>
+      <p>Pas d'agence anonyme, pas d'intermédiaire : vous parlez directement à l'ingénieur qui conçoit, construit et suit votre solution.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-id">
+        <div class="profile-photo" aria-hidden="true">AI</div>
+        <h3>Armel Izere</h3>
+        <p class="profile-role">Ingénieur — Agents IA &amp; solutions numériques</p>
+        <p class="profile-loc">Interventions à distance, partout dans le monde</p>
+      </div>
+      <div class="profile-body">
+        <p>Je suis <strong>Armel Izere, ingénieur</strong>, spécialisé dans les <strong>agents d'intelligence artificielle</strong> et les <strong>logiciels métier sur mesure</strong>. Je pars d'un constat simple : les entreprises perdent des clients chaque jour parce qu'un message reste sans réponse, qu'une commande se prend sur un cahier, ou qu'un stock se gère de tête.</p>
+        <p>Je construis les outils qui règlent ces problèmes : des <strong>agents IA qui répondent à vos clients 24 h/24</strong>, des <strong>sites et boutiques en ligne</strong> qui vendent pendant que vous dormez, des <strong>logiciels de caisse et de gestion</strong> pensés pour le terrain. Chaque solution est conçue sur mesure, livrée clé en main, et suivie par moi-même après la mise en service.</p>
+        <div class="skills">
+          <span>Agents IA WhatsApp</span><span>Chatbots métier</span><span>Sites web</span><span>Boutiques en ligne</span><span>Logiciels de caisse (POS)</span><span>Gestion de stock</span><span>Facturation</span><span>Automatisation</span><span>Tableaux de bord</span>
+        </div>
+        <ul class="profile-points">
+          <li><b>Contact direct</b><span>Vous échangez avec moi, pas avec un service client.</span></li>
+          <li><b>Sur mesure</b><span>Votre menu, vos prix, vos règles — jamais un modèle générique.</span></li>
+          <li><b>Clé en main</b><span>Conception, installation, formation et suivi inclus.</span></li>
+          <li><b>Vous essayez avant de payer</b><span>Démonstration gratuite avec vos vraies données.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Mes solutions</span>
+      <h2 style="margin-top:12px">Tout ce que je peux construire pour votre entreprise</h2>
+      <p>Un besoin, une solution livrée clé en main. Chaque projet commence par une démonstration ou un devis gratuit, sans engagement.</p>
+    </div>
+    <div class="features">
+      <div class="f-card"><div class="f-ico">💬</div><h3>Agent IA WhatsApp</h3><p>Un employé numérique sur votre numéro : réponses instantanées 24 h/24, commandes, réservations et récapitulatif quotidien. Ma solution phare, détaillée sur cette page.</p><a class="sol-link" href="#tarifs">Voir l'offre et les tarifs →</a></div>
+      <div class="f-card"><div class="f-ico">🌐</div><h3>Site web professionnel</h3><p>Un site rapide et élégant qui présente votre activité, vos produits et vos avis clients — et qui transforme vos visiteurs en appels et en messages.</p><a class="sol-link" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20veux%20un%20devis%20gratuit%20pour%20un%20site%20web." target="_blank" rel="noopener">Demander un devis gratuit →</a></div>
+      <div class="f-card"><div class="f-ico">🛍️</div><h3>Boutique en ligne</h3><p>Vendez vos produits en ligne : catalogue avec photos et prix, commandes par WhatsApp, paiement mobile et gestion simple de vos articles.</p><a class="sol-link" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20veux%20un%20devis%20gratuit%20pour%20une%20boutique%20en%20ligne." target="_blank" rel="noopener">Demander un devis gratuit →</a></div>
+      <div class="f-card"><div class="f-ico">🧾</div><h3>Caisse &amp; logiciel de gestion</h3><p>Encaissement, stock avec alertes, factures, clients et rapports de vente : le pilotage complet de votre commerce, sur téléphone ou ordinateur.</p><a class="sol-link" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20veux%20un%20devis%20gratuit%20pour%20un%20logiciel%20de%20caisse%20et%20de%20gestion." target="_blank" rel="noopener">Demander un devis gratuit →</a></div>
+      <div class="f-card"><div class="f-ico">📱</div><h3>Automatisation des réseaux sociaux</h3><p>Une équipe IA qui prépare vos contenus, suit vos concurrents et programme vos publications — vous validez, elle publie. Votre présence en ligne, sans y passer vos journées.</p><a class="sol-link" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20veux%20un%20devis%20gratuit%20pour%20automatiser%20mes%20r%C3%A9seaux%20sociaux." target="_blank" rel="noopener">Demander un devis gratuit →</a></div>
+      <div class="f-card"><div class="f-ico">⚙️</div><h3>Solution métier sur mesure</h3><p>Un processus que vous répétez chaque jour à la main ? Réservations, suivi de dossiers, relances clients, inventaires : je l'automatise avec un outil construit pour votre façon de travailler.</p><a class="sol-link" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20j%27ai%20un%20projet%20de%20solution%20sur%20mesure%20%C3%A0%20vous%20d%C3%A9crire." target="_blank" rel="noopener">Décrire mon projet →</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2 style="margin-top:12px">Vous l'essayez avant de payer quoi que ce soit</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3 style="margin-top:10px">Démonstration gratuite</h3><span class="tag">Sous 48 h · sans engagement</span><p>Nous montons l'agent avec votre vrai menu, sur un numéro de test. Vous l'essayez comme un client, vous posez vos vraies questions.</p></div>
+      <div class="step"><div class="step-num">2</div><h3 style="margin-top:10px">Installation</h3><span class="tag">7 jours, réglé ensemble</span><p>Si la démonstration vous convainc, nous connectons l'agent à votre numéro et nous le réglons ensemble, selon vos habitudes.</p></div>
+      <div class="step"><div class="step-num">3</div><h3 style="margin-top:10px">Suivi mensuel</h3><span class="tag">Tout inclus dans l'abonnement</span><p>Hébergement, surveillance, ajustements de menu et de réponses : nous veillons à ce qu'il réponde toujours juste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-sec" id="tarifs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Tarifs</span>
+      <h2 style="margin-top:12px">Simple, écrit noir sur blanc</h2>
+      <p>Aucun frais caché. La démonstration est gratuite et sans engagement.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-main">
+        <span class="badge">Offre fondateur — 3 premiers établissements</span>
+        <div class="price-row">
+          <div><label>Installation sur mesure</label><div class="amount"><s>900 $</s>600 $</div></div>
+          <div><label>Abonnement tout inclus</label><div class="amount"><s>149 $</s>99 $<span style="font-size:1rem;font-weight:600">/mois</span></div></div>
+        </div>
+        <ul>
+          <li>Agent construit sur mesure avec votre menu et vos prix</li>
+          <li>Connexion à votre numéro WhatsApp existant</li>
+          <li>Hébergement, surveillance et ajustements inclus</li>
+          <li>Abonnement sans engagement de durée</li>
+        </ul>
+      </div>
+      <div class="price-side">
+        <div class="free-card"><h3>🎁 La démonstration : 0 $</h3><p>Votre agent monté avec votre vrai menu, sur un numéro de test, sous 48 h. Vous décidez après l'avoir essayé — pas avant.</p></div>
+        <div class="mini-card"><h3>Tarif standard</h3><div class="amount" style="margin-top:8px">900 $ <span style="font-size:1rem;color:var(--muted);font-weight:600">installation</span></div><p>puis 149 $/mois, tout inclus. L'offre fondateur s'applique aux trois premiers établissements partenaires.</p></div>
+        <div class="mini-card"><h3>Arrêter quand vous voulez</h3><p>L'abonnement est sans engagement de durée : l'agent s'arrête simplement à la fin du mois payé.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 style="margin-top:12px">Ce que les patrons demandent d'abord</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Je garde mon numéro ?</summary><p>Oui. L'agent travaille sur votre numéro WhatsApp professionnel existant — vos clients ne changent rien à leurs habitudes, et vous gardez le contrôle total.</p></details>
+      <details><summary>Et si un client veut parler à un humain ?</summary><p>L'agent le reconnaît et vous transmet immédiatement la conversation. Vous pouvez aussi reprendre n'importe quelle conversation à tout moment.</p></details>
+      <details><summary>Ça parle français ?</summary><p>Oui, français impeccable — c'est sa langue de travail. L'anglais est possible si votre clientèle en a besoin.</p></details>
+      <details><summary>Je peux arrêter ?</summary><p>Oui. L'abonnement est sans engagement de durée ; l'agent s'arrête à la fin du mois payé, sans frais supplémentaires.</p></details>
+      <details><summary>Qui construit mon agent ?</summary><p>Moi-même, Armel Izere, ingénieur spécialisé dans les agents IA et les logiciels pour commerçants : caisses, boutiques en ligne et assistants intelligents. Vous avez un seul interlocuteur, du premier échange au suivi mensuel — et vous me joignez directement sur WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <span class="eyebrow" style="color:#f0d48a">Démonstration gratuite · sous 48 h</span>
+      <h2 style="margin-top:12px">Envoyez-nous votre menu.<br>On s'occupe du reste.</h2>
+      <p>Un message WhatsApp suffit : vous recevez votre employé en démonstration, avec votre vrai menu, et vous l'essayez comme un client. Sans engagement.</p>
+      <a class="btn btn-wa" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20veux%20ma%20d%C3%A9monstration%20gratuite%20avec%20mon%20menu." target="_blank" rel="noopener">💬 WhatsApp : +257 66 49 68 73</a>
+      <p class="who"><strong>Qui suis-je ?</strong> <strong>Armel Izere</strong>, ingénieur spécialisé dans les agents IA et les logiciels pour commerçants : assistants WhatsApp, caisses, boutiques en ligne et automatisation. Je conçois, j'installe et je suis personnellement chaque solution. Contact direct : WhatsApp +257 66 49 68 73.</p>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Armel Izere · Ingénieur — Agents IA, sites web, boutiques en ligne et logiciels de gestion. Tarifs en dollars américains (USD).</div></footer>
+
+<script>
+(function(){
+  var msgs = Array.prototype.slice.call(document.querySelectorAll('#chat .msg'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timers = [];
+  function play(){
+    timers.forEach(clearTimeout); timers = [];
+    msgs.forEach(function(m){ m.classList.remove('show'); });
+    if(reduced){ msgs.forEach(function(m){ m.classList.add('show'); }); return; }
+    msgs.forEach(function(m, i){
+      timers.push(setTimeout(function(){ m.classList.add('show'); }, 500 + i * 1400));
+    });
+  }
+  document.getElementById('replay').addEventListener('click', play);
+  if('IntersectionObserver' in window && !reduced){
+    var seen = false;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting && !seen){ seen = true; play(); io.disconnect(); } });
+    }, {threshold: .3});
+    io.observe(document.getElementById('chat'));
+  } else { play(); }
+})();
+</script>
+</body>
+</html>
