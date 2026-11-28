@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation complète — Le Mafé</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0b141a;color:#e9edef;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#25d366;color:#06281a;font-weight:800;font-size:12px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.badge2{display:inline-block;background:#f59e0b;color:#111;font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px;text-transform:uppercase;margin-left:6px}
+h1{font-size:26px;margin:14px 0 4px;line-height:1.25}
+.sub{color:#aebac1;font-size:15px}
+.card{background:#111b21;border:1px solid #222d34;border-radius:14px;padding:16px;margin-top:16px}
+.card h2{font-size:17px;margin-bottom:8px;color:#fff}
+.card p,.card li{font-size:14.5px;color:#d1d7db}
+.card ul{padding-left:18px}
+.card li{margin:4px 0}
+.biz{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#1f2c33;border:1px solid #2a3942;color:#d1d7db;font-size:13px;padding:5px 11px;border-radius:999px}
+.phone{background:#0b141a;border:1px solid #2a3942;border-radius:22px;overflow:hidden;margin-top:16px}
+.phead{background:#1f2c33;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#25d366;color:#06281a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.phead .nm{font-weight:700;font-size:15px}
+.phead .st{font-size:12px;color:#25d366}
+.chat{background:#0b141a;background-image:radial-gradient(#152229 1px,transparent 1px);background-size:18px 18px;padding:16px 12px;min-height:320px;max-height:430px;overflow-y:auto;display:flex;flex-direction:column}
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:5px 0;font-size:14.5px;box-shadow:0 1px 1px rgba(0,0,0,.35);white-space:pre-line}
+.msg .t{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:3px}
+.c{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
+.a{align-self:flex-start;background:#1f2c33;border-top-left-radius:2px}
+.typing{align-self:flex-start;background:#1f2c33;color:#8696a0;border-radius:10px;padding:8px 14px;font-size:15px;margin:5px 0}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#111b21}
+.qbtn{background:#1f2c33;border:1px solid #25d366;color:#e9edef;font-size:13.5px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.inrow{display:flex;gap:8px;padding:10px 12px;background:#1f2c33}
+.inrow input{flex:1;background:#2a3942;border:none;border-radius:999px;padding:11px 16px;color:#fff;font-size:15px;outline:none}
+.inrow button{background:#25d366;color:#06281a;border:none;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;font-weight:800}
+.note{background:#33270a;border:1px solid #6b5518;color:#f5d78e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+.btn{display:block;text-align:center;background:#25d366;color:#06281a;font-weight:800;font-size:16px;padding:14px;border-radius:12px;text-decoration:none;margin-top:14px}
+.btn2{display:block;text-align:center;background:transparent;color:#25d366;border:1px solid #25d366;font-weight:700;font-size:15px;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px}
+.price{font-size:15px;color:#d1d7db;margin:6px 0}
+.price b{color:#fff}
+.foot{color:#8696a0;font-size:12.5px;margin-top:26px;text-align:center}
+.foot a{color:#25d366}
+.panel{display:none;background:#111b21;border-top:1px solid #222d34;padding:10px 12px}
+.ptitle{font-size:13px;color:#aebac1;font-weight:700;margin-bottom:8px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdish{background:#2a3942;color:#fff;border:1px solid #37474f;border-radius:10px;padding:10px;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.pdish span{display:block;color:#25d366;font-size:13px;margin-top:2px}
+.pdish:disabled{opacity:.45;cursor:default}
+.pcart{margin-top:10px;background:#0b141a;border:1px solid #222d34;border-radius:10px;padding:10px;font-size:14px}
+.pbtns{display:flex;gap:8px;margin-top:8px}
+.pdone{flex:1;background:#25d366;color:#06281a;border:none;font-weight:800;padding:11px;border-radius:999px;cursor:pointer;font-size:15px}
+.pcancel{background:transparent;color:#f87171;border:1px solid #7f1d1d;padding:11px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+
+.scen{background:#1f2c33;border-radius:12px;padding:12px 14px;margin-top:10px}
+.scen .st{font-weight:800;font-size:15.5px}
+.scen .sd{color:#aebac1;font-size:13.5px;margin:4px 0 9px;line-height:1.45}
+.sbtn{background:#25d366;color:#06281a;border:none;font-weight:800;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+#scenStatus{color:#25d366;font-weight:700;font-size:14.5px;min-height:20px;margin:12px 0 0}
+</style></head>
+<body><div class="wrap">
+<span class="badge">Simulation complète</span><span class="badge2">Démonstration</span>
+<h1>Le Mafé — votre agent face à tous les clients</h1>
+<p class="sub">Les clients n'utilisent pas un chatbot de la même façon : l'un tape avec des fautes, l'autre touche sans écrire, une autre réclame, un autre annule tout au milieu. Lancez chaque conversation : elle se joue automatiquement, exactement comme le client l'écrirait — avec VOS plats et VOS prix.</p>
+<div id="scenList"></div>
+<p id="scenStatus"></p>
+<div class="phone"><div class="phead"><div class="avatar">LM</div><div><div class="nm">Le Mafé — Agent</div><div class="st">en ligne — répond en quelques secondes</div></div></div>
+<div class="chat" id="chat"></div>
+<div class="panel" id="panel"></div>
+<div class="inrow"><input id="inp" type="text" placeholder="Simulation automatique — regardez…" disabled><button aria-label="Envoyer">➤</button></div></div>
+<div class="card"><h2>Vous avez vu l'agent à l'épreuve. Vous le voulez sur votre numéro ?</h2>
+<p class="price">Installation sur mesure : <b>900 $</b> — <b>offre fondateur : 600 $</b> pour les trois premiers établissements partenaires</p>
+<p class="price">Abonnement tout inclus : <b>149 $/mois</b> — <b>99 $/mois</b> pour les partenaires fondateurs</p>
+<a class="btn" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20suis%20de%20Le%20Maf%C3%A9.%20J%27ai%20vu%20la%20simulation%20de%20mon%20agent%20WhatsApp%20et%20je%20veux%20en%20parler.">Installer cet agent sur mon WhatsApp</a>
+<a class="btn2" href="../demo-le-mafe/">Tester l'agent moi-même, en écrivant</a>
+<a class="btn2" href="../dashboard-le-mafe/">Ouvrir mon tableau de bord patron</a></div>
+<p class="foot">Simulation réalisée par Armel Izere, ingénieur — solutions IA &amp; digitales.<br>Ceci est une démonstration commerciale : ce n'est pas le site officiel de Le Mafé.</p>
+</div><script>
+const D = {"slug": "le-mafe", "name": "Le Mafé", "intro": "Buffet et plats africains à Schaerbeek — je connais toute la carte et ses prix.", "cur": "EUR", "hours": "Nous sommes ouverts tous les jours de 10 h à 23 h.", "address": "Rue Rogier 159, 1030 Bruxelles", "phone": "WhatsApp +32 471 29 28 26", "menu": [{"n": "Riz Mafé", "p": 10, "k": ["riz mafe", "mafe"], "d": "riz servi avec une sauce d'arachide mijotée — contient de l'arachide"}, {"n": "Riz au gras Poulet", "p": 13, "k": ["riz au gras poulet", "gras poulet"], "d": "riz cuit dans un bouillon parfumé aux légumes, servi avec du poulet"}, {"n": "Riz au gras Poisson", "p": 15, "k": ["riz au gras poisson", "gras poisson"], "d": "riz cuit dans un bouillon parfumé aux légumes, servi avec du poisson"}, {"n": "Attiéké Poulet", "p": 15, "k": ["attieke poulet"], "d": "attiéké (semoule de manioc fermenté) servi avec du poulet"}, {"n": "Attiéké Poisson", "p": 18, "k": ["attieke poisson"], "d": "attiéké (semoule de manioc fermenté) servi avec du poisson grillé ou braisé"}, {"n": "Bouillon", "p": 10, "k": ["bouillon"], "d": "un bouillon épicé de viande ou de poisson, selon la préparation du jour"}, {"n": "Dibi", "p": 15, "k": ["dibi"], "d": "agneau grillé lentement, servi avec oignons et moutarde"}], "menuNote": "", "delivery": true, "deliveryText": "Oui, nous livrons ! Commandez ici et donnez-moi votre adresse, je m'occupe du reste.", "resa": false, "catering": false};
+try{ const OV=JSON.parse(localStorage.getItem('agent_ov_'+D.slug)||'{}'); if(OV.desc) for(const m of D.menu){ if(OV.desc[m.n]) m.d=OV.desc[m.n]; } if(OV.price) for(const m of D.menu){ const v=OV.price[m.n]; if(v!=null && v!=='') m.p=parseFloat(v); } if(OV.out) for(const m of D.menu){ m.out=OV.out.indexOf(m.n)>=0; } if(OV.msg) D.todayMsg=OV.msg; if(OV.faq && OV.faq.length) D.faq=OV.faq; }catch(e){}
+const STOPW=['vous','avez','etes','est','sont','les','des','une','pour','avec','chez','quoi','quel','quelle','dans','sur','qui','que','votre','vos','notre','nos','cette','faire','fait','peut','alors','aussi','avons','ont','aux','par','plus','nous','leur','ils','elle','elles','c est','est ce'];
+function faqAnswer(txt){ if(!D.faq) return null; const t=' '+norm(txt)+' '; for(const f of D.faq){ const parts=String(f.q||'').split(','); for(const part of parts){ const p=norm(part); if(!p) continue; if(t.includes(' '+p+' ')||t.includes(' '+p)) return f.a; const words=p.split(' ').filter(w=>w.length>=3 && STOPW.indexOf(w)<0); if(words.length && words.every(w=>t.includes(' '+w))) return f.a; } } return null; }
+const chat = document.getElementById('chat');
+const input = document.getElementById('inp');
+let S = {flow:null, step:0, cart:[], resa:{}, name:null};
+let NOTE = null, LASTITEM = null;
+const NUMW = {un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10};
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function fmt(p){ if(p==null) return ''; return D.cur==='EUR' ? p.toFixed(2).replace('.',',')+' €' : p.toFixed(2).replace('.',',')+' $'; }
+function now(){ const d=new Date(); return d.getHours()+' h '+String(d.getMinutes()).padStart(2,'0'); }
+function addMsg(txt, who){ const div=document.createElement('div'); div.className='msg '+who; div.textContent=txt; const t=document.createElement('span'); t.className='t'; t.textContent=now(); div.appendChild(t); chat.appendChild(div); chat.scrollTop=chat.scrollHeight; }
+function reply(txt){ const ty=document.createElement('div'); ty.className='typing'; ty.textContent='•••'; chat.appendChild(ty); chat.scrollTop=chat.scrollHeight; setTimeout(()=>{ ty.remove(); addMsg(txt,'a'); }, 550+Math.random()*450); }
+function menuText(){ let lines = D.menu.map(m=>'• '+m.n+(m.out?' — épuisé aujourd\'hui':(m.p!=null?' — '+fmt(m.p):''))); return 'Voici notre carte :\n'+lines.join('\n')+(D.menuNote?'\n'+D.menuNote:''); }
+function addToOrder(items, txt){ const ins=items.filter(i=>!i.out), outs=items.filter(i=>i.out); let pre=''; if(outs.length) pre='Désolé, '+outs.map(i=>i.n).join(', ')+' : épuisé aujourd\'hui (rupture signalée par le patron). '; if(!ins.length) return pre+'Souhaitez-vous autre chose ? Touchez « Le menu » pour voir ce qui est disponible.'; S.flow='order'; S.step='items'; for(const it of ins){ const q=qtyFor(txt,it); const ex=S.cart.find(c=>c.item.n===it.n); if(ex) ex.q+=q; else S.cart.push({item:it,q}); } return pre+'Noté : '+ins.map(i=>qtyFor(txt,i)+' × '+i.n).join(', ')+'.\nAutre chose ? Sinon dites « c\'est tout ».'; }
+function lev(a,b){ const m=a.length,n=b.length; if(Math.abs(m-n)>2) return 99; const dp=[]; for(let i=0;i<=m;i++){ dp.push([i]); } for(let j=1;j<=n;j++) dp[0][j]=j; for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) dp[i][j]=Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return dp[m][n]; }
+function keyMatch(words, key){ const k=norm(key); if(!k.includes(' ')){ for(const w of words){ if(w===k) return true; if(k.length>=4){ const th=k.length>=8?2:1; if(lev(w,k)<=th) return true; if(w.length>=4 && (k.startsWith(w)||w.startsWith(k))) return true; } } return false; } return k.split(' ').every(x=>words.includes(x)); }
+function findItems(txt){ const t=' '+norm(txt)+' '; const words=norm(txt).split(' ').filter(Boolean); const found=[]; for(const m of D.menu){ for(const k of m.k){ if(t.includes(' '+norm(k)+' ')||t.includes(' '+norm(k))||keyMatch(words,k)){ found.push(m); break; } } } return found; }
+function closestItem(txt){ const words=norm(txt).split(' ').filter(w=>w.length>=3); let best=null,bd=99; for(const m of D.menu){ for(const k of m.k){ const kk=norm(k); if(kk.includes(' ')) continue; for(const w of words){ const d=lev(w,kk); if(d<bd){ bd=d; best=m; } } } } return bd<=3?best:null; }
+function qtyFor(txt, item){ const t=norm(txt); const ks=item.k.map(norm); let best=null; for(const k of ks){ const i=t.indexOf(k); if(i>=0&&(best===null||i<best)) best=i; } if(best===null) return 1; const before=t.slice(Math.max(0,best-14),best).trim().split(' '); const last=before[before.length-1]; if(/^\d+$/.test(last)) return parseInt(last); if(NUMW[last]) return NUMW[last]; return 1; }
+function has(t, words){ const n=' '+norm(t)+' '; return words.some(w=>n.includes(' '+norm(w)+' ')||n.includes(' '+norm(w))); }
+function cartText(){ if(!S.cart.length) return ''; let s='Votre commande :\n', tot=0, known=true; for(const c of S.cart){ s+='• '+c.q+' × '+c.item.n+(c.item.p!=null?' — '+fmt(c.item.p*c.q):'')+'\n'; if(c.item.p==null) known=false; else tot+=c.item.p*c.q; } s+= known? 'Total : '+fmt(tot) : 'Le patron confirmera le total exact (certains prix se confirment en direct).'; if(NOTE) s+='\n⚠️ Remarque transmise : '+NOTE+'.'; return s; }
+function startOrder(){ S.flow='order'; S.step='items'; if(LASTITEM){ const it=LASTITEM; LASTITEM=null; if(!it.out){ S.cart.push({item:it,q:1}); return 'Noté : 1 × '+it.n+'. Autre chose ? Sinon dites « c\'est tout ».'+(NOTE?'\n⚠️ Votre remarque est bien gardée : '+NOTE+'.':''); } return 'Désolé, '+it.n+' est épuisé aujourd\'hui (rupture signalée par le patron).\n'+menuText()+'\nDites-moi les plats et les quantités, puis « c\'est tout » quand vous avez terminé.'; } return 'Avec plaisir ! Que souhaitez-vous commander ?\n'+menuText()+'\nDites-moi les plats et les quantités (ex. « 2 mafé et 1 attiéké poisson »), puis « c\'est tout » quand vous avez terminé.'+(NOTE?'\n⚠️ Votre remarque est bien gardée : '+NOTE+'.':''); }
+function startResa(){ S.flow='resa'; S.step='people'; return 'Avec plaisir ! Pour combien de personnes ?'; }
+function finishOrder(){ const sum=cartText(); const mode=S.resa.mode||'à emporter'; const nm=S.name?(' pour '+S.name):''; const tm=S.resa.time?(', '+S.resa.time):''; S={flow:null,step:0,cart:[],resa:{},name:null}; LASTITEM=null; return 'Commande confirmée'+nm+' ('+mode+tm+') :\n'+sum+'\nLe récapitulatif vient d\'être envoyé au patron. Merci et à très vite chez '+D.name+' !'; }
+function lastAsked(){ for(let i=H.length-1;i>=0;i--){ if(H[i].role==='assistant'){ const c=norm(H[i].content); if(c.includes('quel nom')||c.includes('votre nom')||c.includes('a quel nom')) return 'name'; if(c.includes('adresse de livraison')||c.includes('votre adresse')) return 'addr'; if(c.includes('quelle heure')||c.includes('a quelle heure')||c.includes('pour quelle heure')||c.includes('retirer la commande')) return 'time'; if(c.includes('combien de personnes')) return 'people'; return null; } } return null; }
+function lastAText(){ for(let i=H.length-1;i>=0;i--){ if(H[i].role==='assistant') return norm(H[i].content); } return ''; }
+function handle(txt){
+  const t=norm(txt);
+  // --- réponse courte à une question posée (par l'un ou l'autre cerveau) ---
+  const askedQ=lastAsked();
+  const it0=findItems(txt);
+  const flowBusy=(S.flow==='resa'||S.flow==='catering'||S.flow==='recl'||(S.flow==='order'&&(S.step==='name'||S.step==='addr'||S.step==='time')));
+  if(askedQ && !flowBusy && !it0.length && !has(t,['menu','carte','commander','commande','horaire','prix','reserver','bonjour','merci','reclam','annule'])){
+    const words=t.split(' ').filter(Boolean).length;
+    if(askedQ==='name' && words<=4 && !has(t,['emporter','livraison','livrer','domicile'])){ S.name=txt.trim(); if(S.flow==='order'||S.cart.length){ S.flow='order'; if(D.delivery && !S.resa.mode){ S.step='mode'; return 'Merci '+S.name+' ! C\'est à emporter ou en livraison ?'; } S.step='time'; return 'Merci '+S.name+' ! Vous passez à quelle heure ?'; } return 'Enchanté, '+S.name+' ! Que puis-je faire pour vous : le menu, une commande'+(D.resa?', une réservation':'')+' ?'; }
+    if(askedQ==='addr' && S.cart.length){ S.flow='order'; S.resa.addr=txt.trim(); S.step='time'; return 'Adresse notée. Pour quelle heure ?'; }
+    if(askedQ==='time' && (S.flow==='order'||S.cart.length)){ S.resa.time=txt.trim(); return finishOrder(); }
+    if(askedQ==='people' && /^\d+$/.test(t)){ S.flow='resa'; S.resa.people=t; S.step='when'; return 'Pour quel jour et quelle heure ?'; }
+  }
+  const la=lastAText();
+  const qYN = la && (la.includes('souhaitez vous')||la.includes('voulez vous')||la.includes('je vous en prepare')||la.includes('je vous le prepare')||la.includes('ca vous dit')||la.includes('on y va'));
+  if(qYN && !flowBusy){
+    if(/^(oui|oui merci|d accord|ok|vas y|allez|bien sur|volontiers)$/.test(t)){ if(la.includes('vegetarien')) NOTE='Plat végétarien (préparé à la demande)'; return startOrder(); }
+    if(/^(non|non merci|pas vraiment|plus tard)$/.test(t)) return 'Pas de souci ! Autre chose : le menu, les horaires, ou une question ?';
+  }
+  if(has(t,['annule tout','annuler','laisse tomber','je ne veux plus','oublie tout','tout annuler'])){ S={flow:null,step:0,cart:[],resa:{},name:S.name}; return 'Pas de souci, j\'annule tout. Autre chose ?'; }
+  // --- flux en cours ---
+  if(S.flow==='order'){
+    if(S.step==='items'){
+      if(txt.includes('?') && has(t,['composition','c est quoi','ingredient','dedans','contient'])){ const ci=findItems(txt)[0]||LASTITEM; const ans=ci? (ci.n+' : '+(ci.d||'c\'est la préparation de la maison')+'. La recette exacte est celle de la cuisine — pour un ingrédient précis, le patron confirme au '+D.phone+'.') : 'Dites-moi le nom du plat et je vous décris sa composition.'; return ans+'\n(Votre commande reste ouverte : ajoutez un plat, ou dites « c\'est tout ».)'; }
+      if(txt.includes('?') && has(t,['prix','combien','coute','total'])){ return (S.cart.length? cartText() : 'Rien n\'est encore noté.')+'\nOn continue ? Ajoutez un plat, ou dites « c\'est tout ».'; }
+      if(has(t,['c est tout','termine','terminer','fini','confirme','confirmer','valider','ca sera tout','c est tout merci'])){ if(!S.cart.length){ S.flow=null; return 'Aucun plat noté — commande annulée. Écrivez « commander » quand vous voulez.'; } if(D.delivery){ S.step='mode'; return cartText()+'\nC\'est à emporter ou en livraison ?'; } S.step='name'; return cartText()+'\nÀ quel nom dois-je mettre la commande ?'; }
+      const items=findItems(txt); if(items.length) return addToOrder(items, txt);
+      if(has(t,['commande','commander'])) return 'Je vous écoute : dites-moi les plats et les quantités (ex. « 2 mafé »), puis « c\'est tout » quand vous avez terminé.';
+      const sugg=closestItem(txt); return 'Je n\'ai pas reconnu ce plat dans notre carte.'+(sugg?'\nVouliez-vous dire « '+sugg.n+' » ? Dites son nom et je l\'ajoute.':'')+'\nVoici ce que nous proposons :\n'+menuText();
+    }
+    if(S.step==='mode'){ S.resa.mode = has(t,['livraison','livrer','domicile'])?'en livraison':'à emporter'; if(S.name){ S.step='time'; return 'Noté : '+S.resa.mode+'. Vous passez à quelle heure ?'; } S.step='name'; return 'À quel nom dois-je mettre la commande ?'; }
+    if(S.step==='name'){ if(!S.resa.mode && has(t,['emporter','livraison','livrer'])){ S.resa.mode=has(t,['livraison','livrer'])?'en livraison':'à emporter'; return 'Noté : '+S.resa.mode+'. À quel nom dois-je mettre la commande ?'; } S.name=txt.trim(); if(S.resa.mode==='en livraison'){ S.step='addr'; return 'Quelle est l\'adresse de livraison ?'; } S.step='time'; return 'Vous passez à quelle heure ?'; }
+    if(S.step==='addr'){ S.resa.addr=txt.trim(); S.step='time'; return 'Pour quelle heure ?'; }
+    if(S.step==='time'){ S.resa.time=txt.trim(); return finishOrder(); }
+  }
+  if(S.flow==='resa'){
+    if(S.step==='people'){ const m=t.match(/\d+/); S.resa.people=m?m[0]:txt.trim(); S.step='when'; return 'Pour quel jour et quelle heure ?'; }
+    if(S.step==='when'){ S.resa.when=txt.trim(); S.step='name'; return 'À quel nom dois-je mettre la réservation ?'; }
+    if(S.step==='name'){ const nm=txt.trim(); const r=S.resa; S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Réservation confirmée pour '+nm+' : '+r.people+' personnes, '+r.when+'.\nLe récapitulatif vient d\'être envoyé au patron. Nous vous attendons chez '+D.name+' !'; }
+  }
+  if(S.flow==='catering'){
+    if(S.step==='info'){ const info=txt.trim(); S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Merci ! Votre demande de traiteur est notée ('+info+') et transmise au patron, qui vous recontactera avec une proposition. Autre chose ?'; }
+  }
+  if(S.flow==='recl'){
+    const info=txt.trim(); S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Merci pour ces précisions. Votre réclamation est transmise au patron à l\'instant ('+info+') : il vous recontactera personnellement. Encore toutes nos excuses, et merci de nous aider à nous améliorer.'; }
+  // --- intentions ---
+  const items=findItems(txt);
+  if(items.length) LASTITEM=items[0];
+  if(has(t,['reclam','plainte','probleme','souci','decu','pas content','mecontent','froid','en retard','erreur','rembourse','inacceptable','honteux'])){ S.flow='recl'; return 'Je suis vraiment désolé d\'entendre cela, et merci de nous le signaler. Racontez-moi ce qui s\'est passé (le plat concerné, l\'heure, le souci) : je transmets votre réclamation au patron immédiatement, pour qu\'il vous recontacte personnellement.'; }
+  if(has(t,['bonjour','bonsoir','salut','hello','bonjours','bonsoir'])) return 'Bonjour et bienvenue chez '+D.name+' ! '+D.intro+'\nJe peux vous présenter le menu, prendre une commande'+(D.resa?', une réservation':'')+' ou vous renseigner sur les horaires. Que puis-je faire pour vous ?';
+  if(has(t,['reserver','reservation','table pour','une table'])) return startResa();
+  if(has(t,['traiteur','mariage','evenement','anniversaire']) && D.catering){ S.flow='catering'; S.step='info'; return 'Oui, nous assurons le service traiteur ! Dites-moi la date, le lieu et le nombre d\'invités : je transmets la demande complète au patron.'; }
+  if(has(t,['commander','commande','je prends','je prend','prendre'])){ if(items.length) return addToOrder(items, txt); return startOrder(); }
+  if(items.length && has(t,['je veux','je voudrais','donne','donnez','ajoute','ajouter'])) return addToOrder(items, txt);
+  if(has(t,['horaire','horaires','heure','ouvert','ouverte','ferme','fermeture','ouverture','quand'])) return D.hours;
+  if(has(t,['adresse','ou etes','ou se trouve','situe','localisation','venir','quartier','travailles','travaillez','t es ou','vous etes ou','c est ou'])) return 'Je suis l\'assistant de '+D.name+' — et le restaurant, lui, se trouve ici : '+D.address+'.';
+  if(has(t,['livraison','livrer','domicile'])) return D.delivery? D.deliveryText : 'Nous ne livrons pas pour le moment : tout se fait à emporter, '+D.address+'.';
+  if(has(t,['payer','paiement','paye','regler','acceptez la carte','carte bancaire','carte de credit'])) return 'Pour le paiement, le patron vous confirme les moyens acceptés au comptoir — je note votre commande et il s\'occupe du reste avec vous. Vous pouvez aussi le joindre au '+D.phone+'.';
+  if(items.length && !txt.includes('?') && norm(txt).split(' ').filter(Boolean).length<=6 && !has(t,['voir','montre','affiche','liste','proposez','prix','combien','coute','tarif','composition','ingredient','cher'])){ const i0=items[0]; LASTITEM=i0; if(i0.out) return 'Désolé, '+i0.n+' est épuisé aujourd\'hui (rupture signalée par le patron). Voulez-vous autre chose ? Touchez « Le menu » pour voir ce qui est disponible.'; return addToOrder([i0], txt)+(NOTE?'\n⚠️ Votre remarque est bien gardée : '+NOTE+'.':''); }
+  if(has(t,['menu','carte','plats','manger','proposez','specialite','specialites','plat du jour','plats du jour','avez quoi','mange']) && !(items.length && txt.includes('?'))) return menuText();
+  if(has(t,['prix','combien','coute','tarif'])){ if(items.length) return items.map(i=> i.p!=null? i.n+' : '+fmt(i.p) : i.n+' : le prix se confirme auprès du patron.').join('\n'); return 'Voici nos prix :\n'+D.menu.filter(m=>m.p!=null).map(m=>'• '+m.n+' — '+fmt(m.p)).join('\n'); }
+  if(has(t,['composition','ingredient','dedans','fait avec','contient','il y a quoi','c est quoi','prepare avec','fait de quoi'])){ const it=items[0]||LASTITEM; if(it) return it.n+' : '+(it.d||'c\'est la préparation de la maison')+'. La recette exacte est celle de la cuisine — pour un ingrédient précis (allergie ou régime), le patron vous confirme tout de suite au '+D.phone+'.'; return 'De quel plat voulez-vous connaître la composition ? Dites-moi son nom, ou touchez « Le menu » pour voir la carte.'; }
+  if(has(t,['telephone','appeler','patron','humain','quelqu un','contact','joindre'])) return 'Vous pouvez joindre directement l\'établissement : '+D.phone+'. Et je reste à votre service ici pour le menu, les commandes'+(D.resa?' et les réservations':'')+'.';
+  if(has(t,['merci'])) return 'Avec grand plaisir ! Autre chose ?';
+  if(has(t,['au revoir','bonne soiree','bonne journee','a bientot'])) return 'Merci de votre visite et à très bientôt chez '+D.name+' !';
+  if(has(t,['qui es tu','t es qui','tu es qui','qui etes vous','un robot','une ia','intelligence artificielle','ton nom','tu t appelles','comment tu t appelles'])) return 'Je suis l\'assistant de '+D.name+' : je réponds aux clients ici même, je présente le menu et les prix, je prends les commandes'+(D.resa?' et les réservations':'')+' et je transmets tout au patron. Pour parler à une personne de l\'équipe : '+D.phone+'.';
+  if(has(t,['tu fais quoi','que fais tu','vous faites quoi','tu sers a quoi','a quoi tu sers','que peux tu','tu peux faire quoi','vous pouvez faire quoi'])) return 'Je m\'occupe des clients de '+D.name+' : menu et prix en direct, commandes complètes avec le total, '+(D.resa?'réservations, ':'')+(D.catering?'demandes de traiteur, ':'')+'horaires, adresse — et je transmets au patron ce qui le dépasse, comme les réclamations. Essayez : demandez-moi le menu, ou commandez un plat.';
+  if(has(t,['recommande','conseille','meilleur plat','plus populaire','plat prefere','je prends quoi','je mange quoi','c est bon'])){ const star=D.menu.find(m=>m.p!=null)||D.menu[0]; LASTITEM=star; return 'Le choix que nos clients préfèrent : '+star.n+(star.p!=null?' ('+fmt(star.p)+')':'')+'. C\'est une valeur sûre. Je vous le prépare ? Dites « commander ».'; }
+  if(has(t,['trop cher','c est cher','un peu cher','vraiment cher','pas cher'])){ const cheap=D.menu.filter(m=>m.p!=null).sort((a,b)=>a.p-b.p)[0]; return 'Je comprends. Nos prix restent doux : '+(cheap?('à partir de '+fmt(cheap.p)+' pour '+cheap.n+'. '):'')+'Et chaque plat est préparé à la commande, en portions généreuses. Vous voulez que je vous présente la carte ?'; }
+  if(has(t,['payer','paiement','paye','regler','acceptez la carte','carte bancaire','carte de credit'])) return 'Pour le paiement, le patron vous confirme les moyens acceptés au comptoir — je note votre commande et il s\'occupe du reste avec vous. Vous pouvez aussi le joindre au '+D.phone+'.';
+  if(has(t,['enfant','bebe','poussette'])) return 'Les familles sont les bienvenues chez '+D.name+' ! Pour une demande précise (chaise bébé, portion enfant), dites-le-moi : je le note sur votre demande pour que l\'équipe prépare votre venue.';
+  const faqA=faqAnswer(txt); if(faqA) return faqA;
+  if(has(t,['parking','garer','wifi','terrasse','clim'])) return 'Je n\'ai pas cette information sous la main — le patron vous la confirme tout de suite au '+D.phone+'. Pour le menu, les prix ou une commande, je suis là.';
+  if(has(t,['ca va','comment vas','comment allez','la forme'])) return 'Très bien, merci ! Et vous ? Je peux vous présenter le menu du jour ou prendre une commande.';
+  if(has(t,['bravo','super','genial','parfait','excellent'])) return 'Merci beaucoup, ça fait plaisir ! Autre chose ?';
+  if(has(t,['allerg','arachide','gluten','lactose','noix'])){ const alg=['arachides','arachide','gluten','lactose','noix','lait','oeuf','poisson','crevettes','fruits de mer','sesame'].find(a=>norm(txt).includes(a)); NOTE='Allergie'+(alg?(' : '+alg):' signalée'); return 'Merci de le signaler, c\'est important : je le note en évidence — « '+NOTE+' ». Elle apparaîtra sur votre commande et le patron confirmera la composition exacte avant toute préparation. Souhaitez-vous commander ? La remarque restera attachée à votre commande.'; }
+  if(has(t,['vegetarien','vegetarienne','vegan','sans viande'])) return (D.menuNote&&D.menuNote.toLowerCase().includes('végétarien'))||(D.menuNote&&D.menuNote.toLowerCase().includes('vegetarien')) ? 'Oui : un plat végétarien est préparé à la demande, il suffit de le préciser à la commande. Je vous en prépare un ?' : 'Je transmets votre demande au patron, qui vous dira exactement ce qui est possible aujourd\'hui. Voulez-vous que je note une commande en précisant « végétarien » ?';
+  if(items.length){ const i=items[0]; LASTITEM=i; if(txt.includes('?')) return i.n+(i.p!=null?' est à '+fmt(i.p):'')+'. Voulez-vous le commander ? Dites « commander » et je m\'en occupe.'; if(i.out) return 'Désolé, '+i.n+' est épuisé aujourd\'hui (rupture signalée par le patron). Voulez-vous autre chose ? Touchez « Le menu » pour voir ce qui est disponible.'; return addToOrder([i], txt)+(NOTE?'\n⚠️ Votre remarque est bien gardée : '+NOTE+'.':''); }
+  if(has(t,['je veux','je voudrais','je souhaite','j aimerais','je desire'])) return 'Bien sûr, je vous écoute : souhaitez-vous commander un plat, '+(D.resa?'réserver une table, ':'')+'voir le menu, ou autre chose ? Dites-le-moi avec vos mots, ou touchez un bouton ci-dessous.';
+  return 'Je n\'ai pas la réponse exacte à cette question — mon rôle : le menu, les prix, les commandes'+(D.resa?', les réservations':'')+(D.catering?', les demandes de traiteur':'')+', et transmettre vos demandes au patron. Pour le reste, joignez directement l\'établissement au '+D.phone+'. Ou touchez un bouton ci-dessous.';
+}
+const H=[];
+function sysPrompt(){ const menu=D.menu.map(m=>'• '+m.n+(m.d?' ('+m.d+')':'')+(m.out?' — ÉPUISÉ aujourd\'hui (ne le propose pas, ne le vends pas)':(m.p!=null?' — '+fmt(m.p):' — prix à confirmer par le patron'))).join('\n'); return 'Tu es l\'agent WhatsApp de '+D.name+'. '+D.intro+'\nCarte et prix (utilise UNIQUEMENT ces prix, n\'en invente jamais) :\n'+menu+(D.menuNote?'\n'+D.menuNote:'')+(D.faq&&D.faq.length?'\nQUESTIONS PERSONNALISÉES DU PATRON (si le client pose l\'une de ces questions, donne exactement la réponse du patron) :\n'+D.faq.map(f=>'Q : '+f.q+' → R : '+f.a).join('\n'):'')+'\nHoraires : '+D.hours+(D.todayMsg?'\nINFO DU JOUR donnée par le patron (à transmettre aux clients quand c\'est pertinent) : '+D.todayMsg:'')+'\nAdresse : '+D.address+'\nTéléphone : '+D.phone+'\n'+(D.delivery?('Livraison : '+D.deliveryText):'À emporter uniquement.')+(D.resa?'\nTu prends aussi les réservations (nombre de personnes, jour, heure, nom).':'')+(D.catering?'\nTu captes les demandes de traiteur (date, lieu, nombre d\'invités) et tu les transmets au patron.':'')+'\nRègles : réponds en français, court et chaleureux, style WhatsApp (2 à 4 phrases). Pour une commande : note plats et quantités, calcule le total exact avec les prix listés, demande le nom puis l\'heure (et l\'adresse si livraison), puis confirme avec le récapitulatif en disant qu\'il est envoyé au patron. Pour une réclamation : écoute avec empathie, demande les détails et dis que tu transmets immédiatement au patron. MÉMOIRE : retiens et réutilise tout ce que le client a déjà dit (allergie, remarque, nom, plats déjà choisis) — ne lui fais JAMAIS répéter une information déjà donnée. Si le client a signalé une allergie ou une remarque, rappelle-la quand la commande démarre et répète-la dans le récapitulatif final. Si le client nomme un plat, ajoute-le à la commande en cours au lieu de redemander s\'il veut commander. Si tu ne sais pas quelque chose, dis-le honnêtement et propose d\'appeler le '+D.phone+'. Ne dis jamais que tu es un test ou une démo.'; }
+async function tryLLM(v){ try{ const ctrl=new AbortController(); const to=setTimeout(()=>ctrl.abort(),12000); const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,body:JSON.stringify({model:'openai',messages:[{role:'system',content:sysPrompt()},...H.slice(-8),{role:'user',content:v}]})}); clearTimeout(to); if(!r.ok) return null; const j=await r.json(); const c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content; return c?c.trim():null; }catch(e){ return null; } }
+async function send(txt){ const v=(txt!=null?txt:input.value).trim(); if(!v) return; addMsg(v,'c'); input.value=''; const ty=document.createElement('div'); ty.className='typing'; ty.textContent='•••'; chat.appendChild(ty); chat.scrollTop=chat.scrollHeight; const llm=await tryLLM(v); ty.remove(); const out=llm||handle(v); H.push({role:'user',content:v},{role:'assistant',content:out}); addMsg(out,'a'); renderPanel(); }
+function sayLocal(v){ addMsg(v,'c'); const out=handle(v); H.push({role:'user',content:v},{role:'assistant',content:out}); addMsg(out,'a'); renderPanel(); }
+function tapDish(i){ const m=D.menu[i]; if(!m||m.out) return; addMsg(m.n,'c'); const out=addToOrder([m], m.n); H.push({role:'user',content:m.n},{role:'assistant',content:out}); addMsg(out,'a'); renderPanel(); }
+function tapSay(x){ sayLocal(x); }
+function tapDone(){ sayLocal("c'est tout"); }
+function tapCancel(){ sayLocal('annule tout'); }
+function renderPanel(){ const p=document.getElementById('panel'); if(!p) return; let h='';
+ if(S.flow==='order'&&S.step==='items'){ h='<div class="ptitle">Touchez vos plats — pas besoin d\'écrire :</div><div class="pgrid">'+D.menu.map((m,i)=>'<button class="pdish" '+(m.out?'disabled':'')+' onclick="tapDish('+i+')">'+m.n+(m.out?'<span>épuisé aujourd\'hui</span>':(m.p!=null?'<span>'+fmt(m.p)+'</span>':''))+'</button>').join('')+'</div>';
+  if(S.cart.length){ let tot=0,known=true; for(const c of S.cart){ if(c.item.p==null) known=false; else tot+=c.item.p*c.q; } h+='<div class="pcart"><div>'+S.cart.map(c=>c.q+' × '+c.item.n).join(' · ')+(known?'<br><b>Total : '+fmt(tot)+'</b>':'<br>Le patron confirmera le total.')+'</div><div class="pbtns"><button class="pdone" onclick="tapDone()">✓ C\'est tout</button><button class="pcancel" onclick="tapCancel()">Annuler</button></div></div>'; } }
+ else if(S.flow==='order'&&S.step==='mode'){ h='<div class="ptitle">À emporter ou en livraison ?</div><div class="pgrid"><button class="pdish" onclick="tapSay(\'à emporter\')">🛍 À emporter</button><button class="pdish" onclick="tapSay(\'livraison\')">🛵 Livraison</button></div>'; }
+ else if(S.flow==='order'&&S.step==='time'){ h='<div class="ptitle">Pour quand ? Touchez, ou écrivez l\'heure :</div><div class="pgrid">'+['dans 30 minutes','dans 1 heure','à midi','ce soir à 20 h'].map(x=>'<button class="pdish" onclick="tapSay(\''+x+'\')">'+x+'</button>').join('')+'</div>'; }
+ else if(S.flow==='resa'&&S.step==='people'){ h='<div class="ptitle">Pour combien de personnes ?</div><div class="pgrid">'+[1,2,3,4,5,6,8,10].map(n=>'<button class="pdish" onclick="tapSay(\''+n+' personnes\')">'+n+' pers.</button>').join('')+'</div>'; }
+ p.innerHTML=h; p.style.display=h?'block':'none'; }
+input.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+document.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.local) sayLocal(b.dataset.q); else send(b.dataset.q); }));
+setTimeout(()=>reply('Bonjour et bienvenue chez '+D.name+' ! '+D.intro+'\n'+(D.todayMsg?('📢 Info du jour : '+D.todayMsg+'\n'):'')+'Testez-moi comme un vrai client : demandez le menu, les prix, commandez'+(D.resa?' ou réservez':'')+'.'),500);
+
+const SCEN=[];
+function typoK(k){ return k.length>4 ? k.slice(0,2)+k.slice(3) : k; }
+const POOL=D.menu.filter(m=>!m.out);
+const I1=POOL[0]||D.menu[0], I2=POOL[1]||POOL[0]||D.menu[0];
+const TAIL = D.delivery ? ['à emporter','Kevin','dans 30 minutes'] : ['Kevin','dans 30 minutes'];
+SCEN.push({t:'Le client pressé — fautes de frappe', d:'Il tape vite, fait des fautes, et veut son total sans attendre.', msgs:['je veu commander','2 '+typoK(I2.k[0])+' et 1 '+I1.k[0],"c'est tout"].concat(TAIL)});
+SCEN.push({t:'Le client qui touche — zéro écriture', d:'Il ne tape rien : il touche les plats un par un, comme sur l\u2019écran de test.', msgs:[I1.n, I2.n, I1.n, "c'est tout"].concat(TAIL)});
+SCEN.push({t:'La cliente allergique', d:'Elle signale son allergie AVANT de commander : la remarque doit suivre jusqu\u2019au récapitulatif final.', msgs:['Je suis allergique aux arachides','Commander avec cette remarque','1 '+I2.k[0],"c'est tout"].concat(TAIL)});
+SCEN.push({t:'Le client mécontent', d:'Il réclame : l\u2019agent écoute, s\u2019excuse et transmet au patron.', msgs:['Je veux réclame','Mon plat était froid et je suis déçu, c\u2019était le '+I1.n+', hier soir vers 20 h']});
+SCEN.push({t:'Le curieux', d:'Composition, prix, recommandation, horaires, adresse : il veut tout savoir avant de décider.', msgs:["C'est quoi le "+I1.n+' ?','Combien le '+I2.n+' ?','Vous recommandez quoi ?','Quels sont vos horaires ?','Vous êtes situés où ?']});
+SCEN.push({t:'Celui qui change d\u2019avis', d:'Il commande, annule tout, puis recommande autre chose.', msgs:['Je voudrais commander','2 '+I1.k[0],'annule tout','Finalement, 1 '+I2.k[0],"c'est tout"].concat(TAIL)});
+SCEN.push({t:'Le végétarien', d:'Il demande, l\u2019agent propose, il dit « Oui » : la commande démarre, remarque comprise.', msgs:['Vous avez un plat végétarien ?','Oui','1 '+I2.k[0],"c'est tout"].concat(TAIL)});
+SCEN.push({t:'Le bavard — questions libres', d:'Qui es-tu, c\u2019est trop cher, parking, ça va : l\u2019agent répond comme un humain — ou avoue honnêtement ce qu\u2019il ne sait pas.', msgs:['Qui es-tu ?','Tu fais quoi ?',"C'est trop cher",'Vous avez un parking ?','Ça va ?','Merci']});
+SCEN.push({t:'La conversation en désordre', d:'Allergie d\u2019abord, un plat touché, une question au milieu : rien ne casse la commande.', msgs:['Je suis allergique aux arachides', I1.n, "C'est quoi sa composition ?", "c'est tout"].concat(TAIL)});
+if(D.resa) SCEN.push({t:'La famille qui réserve', d:'Une table pour 6, un samedi soir : la réservation part au patron.', msgs:['Je voudrais réserver une table','6','samedi à 20 h','Famille Ndayisenga']});
+if(D.catering) SCEN.push({t:'Le traiteur — mariage', d:'Une grosse demande : l\u2019agent capte la date et le nombre d\u2019invités, le patron rappelle.', msgs:['Vous faites traiteur pour un mariage ?','Le 12 juin, 120 invités']});
+let simRun=0;
+function simPlay(idx){ const sc=SCEN[idx]; if(!sc) return; const run=++simRun; S={flow:null,step:0,cart:[],resa:{},name:null}; NOTE=null; LASTITEM=null; H.length=0; chat.innerHTML=''; const st=document.getElementById('scenStatus'); if(st) st.textContent='▶ '+sc.t+' — conversation en cours…'; addMsg('Bonjour et bienvenue chez '+D.name+' ! '+D.intro,'a');
+ let i=0; function step(){ if(run!==simRun) return; if(i>=sc.msgs.length){ if(st) st.textContent='✓ Conversation terminée : '+sc.t; return; } const u=sc.msgs[i++]; addMsg(u,'c'); const ty=document.createElement('div'); ty.className='typing'; ty.textContent='•••'; chat.appendChild(ty); chat.scrollTop=chat.scrollHeight; setTimeout(()=>{ if(run!==simRun){ ty.remove(); return; } ty.remove(); const out=handle(u); H.push({role:'user',content:u},{role:'assistant',content:out}); addMsg(out,'a'); renderPanel(); setTimeout(step,450); },650); } step(); }
+const sl=document.getElementById('scenList'); if(sl){ sl.innerHTML=SCEN.map((s,i)=>'<div class="scen"><div class="st">'+s.t+'</div><div class="sd">'+s.d+'</div><button class="sbtn" onclick="simPlay('+i+')">▶ Lancer cette conversation</button></div>').join(''); }
+</script></body></html>
