@@ -32,6 +32,10 @@ input[type=text],input[type=number]{width:100%;background:#2a3942;border:1px sol
 </div>
 <div class="card"><h2>🍽️ Votre carte, aujourd'hui</h2><div id="items"></div>
 <p style="color:#8696a0;font-size:13px;margin:10px 0 0">Pour les plats « du jour », écrivez le contenu réel du jour : c'est ce que l'agent répondra quand un client demande « c'est quoi l'entrée du jour ? ».</p></div>
+<div class="card"><h2>❓ Vos questions &amp; réponses, à vous</h2>
+<p style="color:#aebac1;font-size:14px;line-height:1.5;margin:0">Ce ne sont pas MES questions : ce sont les vôtres. Ajoutez les questions que VOS clients vous posent souvent — terrasse, chèques-repas, anniversaires, groupes, parking, wifi… — avec la réponse que l'agent doit donner, <b>dans vos mots</b>. Vous pouvez ajouter n'importe quelle information que vous voulez faire connaître.</p>
+<div id="faqList"></div>
+<button class="btn2" onclick="addFaq('','')">＋ Ajouter une question</button></div>
 <button class="btn" onclick="save()">Enregistrer — l'agent utilise ces informations dès maintenant</button>
 <div class="saved" id="saved">✅ Enregistré ! Votre agent répond déjà avec ces informations. Touchez le bouton ci-dessous et testez-le.</div>
 <a class="btn2" href="../demo-le-bled/">Tester l'agent comme un client →</a>
@@ -52,8 +56,20 @@ D.menu.forEach((m, i) => {
   div.innerHTML = h; box.appendChild(div);
 });
 document.getElementById('f_msg').value = OV.msg || '';
+const faqList = document.getElementById('faqList');
+function addFaq(q, a) {
+  const row = document.createElement('div'); row.className = 'item faqrow';
+  const l1 = document.createElement('label'); l1.textContent = 'Question du client (ou mots-clés, séparés par des virgules)'; row.appendChild(l1);
+  const iq = document.createElement('input'); iq.type = 'text'; iq.className = 'fq_q'; iq.value = q || ''; iq.placeholder = 'Ex. : terrasse, vous avez une terrasse ?'; row.appendChild(iq);
+  const l2 = document.createElement('label'); l2.textContent = 'La réponse de l\u2019agent (vos mots)'; row.appendChild(l2);
+  const ia = document.createElement('input'); ia.type = 'text'; ia.className = 'fq_a'; ia.value = a || ''; ia.placeholder = 'Ex. : Oui, une terrasse de 20 places, ouverte dès 17 h.'; row.appendChild(ia);
+  const del = document.createElement('button'); del.className = 'btn2'; del.textContent = 'Supprimer cette question'; del.onclick = () => row.remove(); row.appendChild(del);
+  faqList.appendChild(row);
+}
+if (OV.faq && OV.faq.length) OV.faq.forEach(f => addFaq(f.q, f.a)); else addFaq('', '');
 function save() {
-  const ov = { desc: {}, price: {}, out: [], msg: document.getElementById('f_msg').value.trim() };
+  const ov = { desc: {}, price: {}, out: [], msg: document.getElementById('f_msg').value.trim(), faq: [] };
+  document.querySelectorAll('.faqrow').forEach(r => { const q = r.querySelector('.fq_q').value.trim(); const a = r.querySelector('.fq_a').value.trim(); if (q && a) ov.faq.push({ q, a }); });
   D.menu.forEach((m, i) => {
     const pv = document.getElementById('p' + i).value;
     if (pv !== '') ov.price[m.n] = parseFloat(pv);
