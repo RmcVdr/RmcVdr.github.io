@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démonstration — Agent WhatsApp pour Disnova Café Résédas — Chez Gustave</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0b141a;color:#e9edef;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#f59e0b;color:#111;font-weight:700;font-size:12px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+h1{font-size:26px;margin:14px 0 4px;line-height:1.25}
+.sub{color:#aebac1;font-size:15px}
+.card{background:#111b21;border:1px solid #222d34;border-radius:14px;padding:16px;margin-top:16px}
+.card h2{font-size:17px;margin-bottom:8px;color:#fff}
+.card p,.card li{font-size:14.5px;color:#d1d7db}
+.card ul{padding-left:18px}
+.card li{margin:4px 0}
+.biz{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#1f2c33;border:1px solid #2a3942;color:#d1d7db;font-size:13px;padding:5px 11px;border-radius:999px}
+.phone{background:#0b141a;border:1px solid #2a3942;border-radius:22px;overflow:hidden;margin-top:16px}
+.phead{background:#1f2c33;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#25d366;color:#06281a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.phead .nm{font-weight:700;font-size:15px}
+.phead .st{font-size:12px;color:#25d366}
+.chat{background:#0b141a;background-image:radial-gradient(#152229 1px,transparent 1px);background-size:18px 18px;padding:16px 12px 20px;min-height:300px}
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:8px 0;font-size:14.5px;opacity:0;transform:translateY(8px);transition:all .45s ease;box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.msg.show{opacity:1;transform:none}
+.msg .t{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:3px}
+.c{align-self:flex-start;background:#1f2c33;border-top-left-radius:2px}
+.a{background:#005c4b;border-top-right-radius:2px;margin-left:auto}
+.row{display:flex;flex-direction:column}
+.note{background:#33270a;border:1px solid #6b5518;color:#f5d78e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+.btn{display:block;text-align:center;background:#25d366;color:#06281a;font-weight:800;font-size:16px;padding:14px;border-radius:12px;text-decoration:none;margin-top:14px}
+.btn2{display:block;text-align:center;background:transparent;color:#25d366;border:1px solid #25d366;font-weight:700;font-size:15px;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px}
+.replay{background:#1f2c33;color:#e9edef;border:1px solid #2a3942;padding:9px 16px;border-radius:999px;font-size:14px;cursor:pointer;margin-top:12px}
+.price{font-size:15px;color:#d1d7db;margin:6px 0}
+.price b{color:#fff}
+.foot{color:#8696a0;font-size:12.5px;margin-top:26px;text-align:center}
+.foot a{color:#25d366}
+</style></head>
+<body><div class="wrap">
+<span class="badge">Démonstration personnalisée</span>
+<h1>Votre agent WhatsApp, Disnova Café Résédas — Chez Gustave</h1>
+<p class="sub">Préparée pour vous par <b>Armel Izere, ingénieur — solutions IA &amp; digitales</b>, à partir de vos informations publiques (site web, Google et plateformes de livraison). Voici exactement ce que vos clients vivraient.</p>
+<div class="biz"><span class="chip">Restaurant · Anderlecht (Bruxelles)</span><span class="chip">Spécialités burundaises · Grillades</span><span class="chip">Tél. 02 511 31 37</span></div>
+<div class="phone"><div class="phead"><div class="avatar">DC</div><div><div class="nm">Disnova Café Résédas — Chez Gustave</div><div class="st">en ligne — répond en quelques secondes</div></div></div>
+<div class="chat"><div class="row"><div class="msg c">Bonsoir, vous faites encore des brochettes ce soir ? On serait 5.<span class="t">21 h 47</span></div>
+<div class="msg a">Bonsoir et bienvenue chez Résédas ! Oui, nos grillades tournent jusqu&#x27;à 23 h ce soir. Vous voulez des brochettes de langue de bœuf — notre spécialité — de chèvre ou de dinde ?<span class="t">21 h 47</span></div>
+<div class="msg c">Langue de bœuf pour tout le monde, à emporter.<span class="t">21 h 48</span></div>
+<div class="msg a">Parfait, c&#x27;est noté : 5 portions de brochettes de langue de bœuf, à emporter. À quel nom ? Et vous passez vers quelle heure ?<span class="t">21 h 48</span></div>
+<div class="msg c">Au nom de Patrick, vers 22 h 15.<span class="t">21 h 49</span></div>
+<div class="msg a">Merci Patrick ! Votre commande est transmise en cuisine, prête vers 22 h 15. Le patron reçoit le récapitulatif de toutes les commandes du soir. À tout de suite !<span class="t">21 h 49</span></div></div></div></div>
+<button class="replay" id="replay">↻ Rejouer la conversation</button>
+<div class="note">Vos prix n&#x27;étant pas publiés en ligne, la démonstration ne les affiche pas : lors de l&#x27;installation, l&#x27;agent apprendra votre carte réelle, prix compris.</div>
+<div class="card"><h2>Ce que cet agent ferait pour vous, chaque jour</h2><ul><li>Répond le soir et le week-end (vous êtes ouvert jusqu&#x27;à 2 h les vendredi et samedi) quand le téléphone sonne en plein service</li><li>Prend les commandes de grillades à emporter et les réservations, avec nom et heure</li><li>Envoie au patron le récapitulatif complet des demandes du soir</li><li>Ne laisse plus un client sans réponse pendant les longues attentes signalées dans vos avis</li></ul></div>
+<div class="card"><h2>Vos informations publiques utilisées pour cette démo</h2><ul><li>Spécialités : brochettes de langue de bœuf, chèvre, dinde, steaks (avis Google et fiches du restaurant)</li><li>Horaires : lundi–jeudi 15 h–23 h, vendredi–samedi jusqu&#x27;à 2 h (fiche publique)</li><li>Adresse : Resedastraat 29, 1070 Anderlecht</li></ul><p style="margin-top:8px;color:#8696a0;font-size:13px">Sources publiques consultées le 28 novembre 2026. Lors de l'installation, l'agent apprend votre carte complète et vos vrais prix du moment.</p></div>
+<div class="card"><h2>Et maintenant ?</h2>
+<p class="price">Installation sur mesure : <b>900 $</b> — <b>offre fondateur : 600 $</b> pour les trois premiers établissements partenaires</p>
+<p class="price">Abonnement tout inclus : <b>149 $/mois</b> — <b>99 $/mois</b> pour les partenaires fondateurs</p>
+<a class="btn" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20suis%20de%20Disnova%20Caf%C3%A9%20R%C3%A9s%C3%A9das%20%E2%80%94%20Chez%20Gustave.%20J%27ai%20vu%20la%20d%C3%A9monstration%20de%20mon%20agent%20WhatsApp%20et%20je%20veux%20en%20parler.">Je veux cet agent sur mon numéro</a>
+<a class="btn2" href="https://rmcvdr.github.io/profil/">Voir toutes les solutions de l'ingénieur</a></div>
+<p class="foot">Démonstration réalisée par Armel Izere, ingénieur — solutions IA &amp; digitales.<br>Ceci est une démonstration commerciale : elle n'est pas le site officiel de Disnova Café Résédas — Chez Gustave.</p>
+</div><script>
+const msgs=[...document.querySelectorAll('.msg')];
+function play(){msgs.forEach(m=>m.classList.remove('show'));msgs.forEach((m,i)=>setTimeout(()=>m.classList.add('show'),350*(i+1)));}
+window.addEventListener('load',()=>setTimeout(play,400));
+document.getElementById('replay').addEventListener('click',play);
+</script></body></html>
