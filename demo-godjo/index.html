@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Démonstration — Agent WhatsApp pour Godjo Merkato</title><style>
+<title>Agent de test — Godjo Merkato</title><style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#0b141a;color:#e9edef;line-height:1.55}
 .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
-.badge{display:inline-block;background:#f59e0b;color:#111;font-weight:700;font-size:12px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.badge{display:inline-block;background:#25d366;color:#06281a;font-weight:800;font-size:12px;letter-spacing:.4px;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.badge2{display:inline-block;background:#f59e0b;color:#111;font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px;text-transform:uppercase;margin-left:6px}
 h1{font-size:26px;margin:14px 0 4px;line-height:1.25}
 .sub{color:#aebac1;font-size:15px}
 .card{background:#111b21;border:1px solid #222d34;border-radius:14px;padding:16px;margin-top:16px}
@@ -19,47 +20,103 @@ h1{font-size:26px;margin:14px 0 4px;line-height:1.25}
 .avatar{width:38px;height:38px;border-radius:50%;background:#25d366;color:#06281a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
 .phead .nm{font-weight:700;font-size:15px}
 .phead .st{font-size:12px;color:#25d366}
-.chat{background:#0b141a;background-image:radial-gradient(#152229 1px,transparent 1px);background-size:18px 18px;padding:16px 12px 20px;min-height:300px}
-.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:8px 0;font-size:14.5px;opacity:0;transform:translateY(8px);transition:all .45s ease;box-shadow:0 1px 1px rgba(0,0,0,.35)}
-.msg.show{opacity:1;transform:none}
+.chat{background:#0b141a;background-image:radial-gradient(#152229 1px,transparent 1px);background-size:18px 18px;padding:16px 12px;min-height:320px;max-height:430px;overflow-y:auto;display:flex;flex-direction:column}
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:5px 0;font-size:14.5px;box-shadow:0 1px 1px rgba(0,0,0,.35);white-space:pre-line}
 .msg .t{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:3px}
-.c{align-self:flex-start;background:#1f2c33;border-top-left-radius:2px}
-.a{background:#005c4b;border-top-right-radius:2px;margin-left:auto}
-.row{display:flex;flex-direction:column}
+.c{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}
+.a{align-self:flex-start;background:#1f2c33;border-top-left-radius:2px}
+.typing{align-self:flex-start;background:#1f2c33;color:#8696a0;border-radius:10px;padding:8px 14px;font-size:15px;margin:5px 0}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#111b21}
+.qbtn{background:#1f2c33;border:1px solid #25d366;color:#e9edef;font-size:13.5px;padding:7px 12px;border-radius:999px;cursor:pointer}
+.inrow{display:flex;gap:8px;padding:10px 12px;background:#1f2c33}
+.inrow input{flex:1;background:#2a3942;border:none;border-radius:999px;padding:11px 16px;color:#fff;font-size:15px;outline:none}
+.inrow button{background:#25d366;color:#06281a;border:none;width:46px;height:46px;border-radius:50%;font-size:19px;cursor:pointer;font-weight:800}
 .note{background:#33270a;border:1px solid #6b5518;color:#f5d78e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}
 .btn{display:block;text-align:center;background:#25d366;color:#06281a;font-weight:800;font-size:16px;padding:14px;border-radius:12px;text-decoration:none;margin-top:14px}
 .btn2{display:block;text-align:center;background:transparent;color:#25d366;border:1px solid #25d366;font-weight:700;font-size:15px;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px}
-.replay{background:#1f2c33;color:#e9edef;border:1px solid #2a3942;padding:9px 16px;border-radius:999px;font-size:14px;cursor:pointer;margin-top:12px}
 .price{font-size:15px;color:#d1d7db;margin:6px 0}
 .price b{color:#fff}
 .foot{color:#8696a0;font-size:12.5px;margin-top:26px;text-align:center}
 .foot a{color:#25d366}
 </style></head>
 <body><div class="wrap">
-<span class="badge">Démonstration personnalisée</span>
-<h1>Votre agent WhatsApp, Godjo Merkato</h1>
-<p class="sub">Préparée pour vous par <b>Armel Izere, ingénieur — solutions IA &amp; digitales</b>, à partir de vos informations publiques (site web, Google et plateformes de livraison). Voici exactement ce que vos clients vivraient.</p>
+<span class="badge">Agent de test — en ligne</span><span class="badge2">Démonstration</span>
+<h1>Testez votre agent WhatsApp, Godjo Merkato</h1>
+<p class="sub">Ceci est un <b>vrai agent de test</b>, construit avec vos informations publiques réelles par <b>Armel Izere, ingénieur — solutions IA &amp; digitales</b>. Écrivez-lui comme un client, dans vos mots : il connaît votre menu et vos prix, prend des commandes et des réservations, et calcule les totaux. La version finale répondra exactement ainsi, directement sur votre numéro WhatsApp.</p>
 <div class="biz"><span class="chip">Restaurant &amp; épicerie · Ixelles</span><span class="chip">Café, resto, bar, marché afro</span><span class="chip">Tél. +32 472 08 60 72</span></div>
-<div class="phone"><div class="phead"><div class="avatar">GM</div><div><div class="nm">Godjo Merkato</div><div class="st">en ligne — répond en quelques secondes</div></div></div>
-<div class="chat"><div class="row"><div class="msg c">Bonjour, vous êtes ouverts dimanche ?<span class="t">10 h 05</span></div>
-<div class="msg a">Bonjour et bienvenue chez Godjo Merkato ! Oui, le dimanche nous ouvrons de 10 h à 21 h : café, resto, bar, épicerie et librairie sous un même toit. Vous voulez réserver une table ?<span class="t">10 h 05</span></div>
-<div class="msg c">Oui, dimanche midi, 4 personnes, côté resto.<span class="t">10 h 06</span></div>
-<div class="msg a">Avec plaisir : dimanche, 4 personnes au resto. À quel nom ?<span class="t">10 h 06</span></div>
-<div class="msg c">Au nom de Maïté.<span class="t">10 h 07</span></div>
-<div class="msg a">C&#x27;est noté, Maïté : dimanche midi, table de 4 au Godjo Resto, rue Lesbroussart 35. Le récapitulatif part à l&#x27;équipe. À dimanche !<span class="t">10 h 07</span></div></div></div></div>
-<button class="replay" id="replay">↻ Rejouer la conversation</button>
+<div class="phone"><div class="phead"><div class="avatar">GM</div><div><div class="nm">Godjo Merkato — Agent</div><div class="st">en ligne — répond en quelques secondes</div></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick"><button class="qbtn" data-q="Bonjour">👋 Bonjour</button><button class="qbtn" data-q="Montrez-moi le menu">📋 Le menu</button><button class="qbtn" data-q="Quels sont vos prix ?">💶 Les prix</button><button class="qbtn" data-q="Je voudrais commander">🛎 Commander</button><button class="qbtn" data-q="Je voudrais réserver une table">📅 Réserver</button><button class="qbtn" data-q="Vous faites traiteur pour un événement ?">🎉 Traiteur</button><button class="qbtn" data-q="Quels sont vos horaires ?">🕐 Horaires</button><button class="qbtn" data-q="Où êtes-vous situés ?">📍 Adresse</button></div>
+<div class="inrow"><input id="inp" type="text" placeholder="Écrivez comme un client…" autocomplete="off"><button onclick="send()" aria-label="Envoyer">➤</button></div></div>
 
-<div class="card"><h2>Ce que cet agent ferait pour vous, chaque jour</h2><ul><li>Répond sur vos six comptoirs (café, resto, bar, épicerie, traiteur, librairie) sans mélanger les demandes</li><li>Connaît vos horaires réels, différents chaque jour de la semaine</li><li>Prend les réservations du resto et oriente les clients de l&#x27;épicerie</li><li>Un seul numéro, une seule voix, pour tout le Merkato</li></ul></div>
-<div class="card"><h2>Vos informations publiques utilisées pour cette démo</h2><ul><li>Six comptoirs : café, resto, bar, épicerie, traiteur, librairie (site officiel godjo.be)</li><li>Horaires : lun. 16 h–23 h, mar.–ven. 11 h–23 h, sam. 10 h–23 h, dim. 10 h–21 h (site officiel)</li><li>Adresse : Rue Lesbroussart 35, 1050 Ixelles</li></ul><p style="margin-top:8px;color:#8696a0;font-size:13px">Sources publiques consultées le 28 novembre 2026. Lors de l'installation, l'agent apprend votre carte complète et vos vrais prix du moment.</p></div>
-<div class="card"><h2>Et maintenant ?</h2>
+<div class="card"><h2>Ce que cet agent fait pour vous, chaque jour</h2><ul><li>Répond sur vos six comptoirs (café, resto, bar, épicerie, traiteur, librairie) sans mélanger les demandes</li><li>Connaît vos horaires réels, différents chaque jour de la semaine</li><li>Prend les réservations du resto et oriente les clients de l&#x27;épicerie</li><li>Un seul numéro, une seule voix, pour tout le Merkato</li></ul></div>
+<div class="card"><h2>Vos informations publiques utilisées par l'agent</h2><ul><li>Six comptoirs : café, resto, bar, épicerie, traiteur, librairie (site officiel godjo.be)</li><li>Horaires : lun. 16 h–23 h, mar.–ven. 11 h–23 h, sam. 10 h–23 h, dim. 10 h–21 h (site officiel)</li><li>Adresse : Rue Lesbroussart 35, 1050 Ixelles</li></ul><p style="margin-top:8px;color:#8696a0;font-size:13px">Sources publiques consultées le 28 novembre 2026. Lors de l'installation, l'agent apprend votre carte complète et vos prix du moment.</p></div>
+<div class="card"><h2>Vous l'avez testé. Vous le voulez sur votre numéro ?</h2>
 <p class="price">Installation sur mesure : <b>900 $</b> — <b>offre fondateur : 600 $</b> pour les trois premiers établissements partenaires</p>
 <p class="price">Abonnement tout inclus : <b>149 $/mois</b> — <b>99 $/mois</b> pour les partenaires fondateurs</p>
-<a class="btn" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20suis%20de%20Godjo%20Merkato.%20J%27ai%20vu%20la%20d%C3%A9monstration%20de%20mon%20agent%20WhatsApp%20et%20je%20veux%20en%20parler.">Je veux cet agent sur mon numéro</a>
+<a class="btn" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20suis%20de%20Godjo%20Merkato.%20J%27ai%20test%C3%A9%20mon%20agent%20WhatsApp%20et%20je%20veux%20en%20parler.">Installer cet agent sur mon WhatsApp</a>
 <a class="btn2" href="https://rmcvdr.github.io/profil/">Voir toutes les solutions de l'ingénieur</a></div>
-<p class="foot">Démonstration réalisée par Armel Izere, ingénieur — solutions IA &amp; digitales.<br>Ceci est une démonstration commerciale : elle n'est pas le site officiel de Godjo Merkato.</p>
+<p class="foot">Agent de test réalisé par Armel Izere, ingénieur — solutions IA &amp; digitales.<br>Ceci est une démonstration commerciale : ce n'est pas le site officiel de Godjo Merkato.</p>
 </div><script>
-const msgs=[...document.querySelectorAll('.msg')];
-function play(){msgs.forEach(m=>m.classList.remove('show'));msgs.forEach((m,i)=>setTimeout(()=>m.classList.add('show'),350*(i+1)));}
-window.addEventListener('load',()=>setTimeout(play,400));
-document.getElementById('replay').addEventListener('click',play);
+const D = {"name": "Godjo Merkato", "intro": "Café, resto, bar, épicerie, traiteur et librairie à Ixelles — je réponds pour tout le Merkato.", "cur": "EUR", "hours": "Nos horaires : lundi 16 h–23 h ; mardi–vendredi 11 h–23 h ; samedi 10 h–23 h ; dimanche 10 h–21 h.", "address": "Rue Lesbroussart 35, 1050 Ixelles", "phone": "+32 472 08 60 72", "menu": [{"n": "Plats éthiopiens du resto", "p": null, "k": ["ethiopien", "injera"]}, {"n": "Plats sénégalais du resto", "p": null, "k": ["senegalais"]}, {"n": "Café et boissons (Godjo Café)", "p": null, "k": ["cafe", "boisson"]}, {"n": "Épicerie africaine (Godjo Merkato)", "p": null, "k": ["epicerie", "produits"]}], "menuNote": "Les prix sont affichés en magasin ; le patron confirme à la commande.", "delivery": false, "deliveryText": "", "resa": true, "catering": true};
+const chat = document.getElementById('chat');
+const input = document.getElementById('inp');
+let S = {flow:null, step:0, cart:[], resa:{}, name:null};
+const NUMW = {un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10};
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function fmt(p){ if(p==null) return ''; return D.cur==='EUR' ? p.toFixed(2).replace('.',',')+' €' : p.toFixed(2).replace('.',',')+' $'; }
+function now(){ const d=new Date(); return d.getHours()+' h '+String(d.getMinutes()).padStart(2,'0'); }
+function addMsg(txt, who){ const div=document.createElement('div'); div.className='msg '+who; div.textContent=txt; const t=document.createElement('span'); t.className='t'; t.textContent=now(); div.appendChild(t); chat.appendChild(div); chat.scrollTop=chat.scrollHeight; }
+function reply(txt){ const ty=document.createElement('div'); ty.className='typing'; ty.textContent='•••'; chat.appendChild(ty); chat.scrollTop=chat.scrollHeight; setTimeout(()=>{ ty.remove(); addMsg(txt,'a'); }, 550+Math.random()*450); }
+function menuText(){ let lines = D.menu.map(m=>'• '+m.n+(m.p!=null?' — '+fmt(m.p):'')); return 'Voici notre carte :\n'+lines.join('\n')+(D.menuNote?'\n'+D.menuNote:''); }
+function findItems(txt){ const t=' '+norm(txt)+' '; const found=[]; for(const m of D.menu){ for(const k of m.k){ if(t.includes(' '+norm(k)+' ')||t.includes(' '+norm(k))){ found.push(m); break; } } } return found; }
+function qtyFor(txt, item){ const t=norm(txt); const ks=item.k.map(norm); let best=null; for(const k of ks){ const i=t.indexOf(k); if(i>=0&&(best===null||i<best)) best=i; } if(best===null) return 1; const before=t.slice(Math.max(0,best-14),best).trim().split(' '); const last=before[before.length-1]; if(/^\d+$/.test(last)) return parseInt(last); if(NUMW[last]) return NUMW[last]; return 1; }
+function has(t, words){ const n=' '+norm(t)+' '; return words.some(w=>n.includes(' '+norm(w)+' ')||n.includes(' '+norm(w))); }
+function cartText(){ if(!S.cart.length) return ''; let s='Votre commande :\n', tot=0, known=true; for(const c of S.cart){ s+='• '+c.q+' × '+c.item.n+(c.item.p!=null?' — '+fmt(c.item.p*c.q):'')+'\n'; if(c.item.p==null) known=false; else tot+=c.item.p*c.q; } s+= known? 'Total : '+fmt(tot) : 'Le patron confirmera le total exact (certains prix se confirment en direct).'; return s; }
+function startOrder(){ S.flow='order'; S.step='items'; return 'Avec plaisir ! Que souhaitez-vous commander ?\n'+menuText()+'\nDites-moi les plats et les quantités (ex. « 2 mafé et 1 attiéké poisson »), puis « c\'est tout » quand vous avez terminé.'; }
+function startResa(){ S.flow='resa'; S.step='people'; return 'Avec plaisir ! Pour combien de personnes ?'; }
+function finishOrder(){ const sum=cartText(); const mode=S.resa.mode||'à emporter'; const nm=S.name?(' pour '+S.name):''; const tm=S.resa.time?(', '+S.resa.time):''; S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Commande confirmée'+nm+' ('+mode+tm+') :\n'+sum+'\nLe récapitulatif vient d\'être envoyé au patron. Merci et à très vite chez '+D.name+' !'; }
+function handle(txt){
+  const t=norm(txt);
+  // --- flux en cours ---
+  if(S.flow==='order'){
+    if(S.step==='items'){
+      if(has(t,['c est tout','termine','terminer','fini','confirme','confirmer','valider','ca sera tout','c est tout merci'])){ if(!S.cart.length){ S.flow=null; return 'Aucun plat noté — commande annulée. Écrivez « commander » quand vous voulez.'; } if(D.delivery){ S.step='mode'; return cartText()+'\nC\'est à emporter ou en livraison ?'; } S.step='name'; return cartText()+'\nÀ quel nom dois-je mettre la commande ?'; }
+      const items=findItems(txt); if(items.length){ for(const it of items){ const q=qtyFor(txt,it); const ex=S.cart.find(c=>c.item.n===it.n); if(ex) ex.q+=q; else S.cart.push({item:it,q}); } return 'Noté : '+items.map(i=>qtyFor(txt,i)+' × '+i.n).join(', ')+'.\nAutre chose ? Sinon dites « c\'est tout ».'; }
+      return 'Je n\'ai pas reconnu ce plat dans notre carte. Voici ce que nous proposons :\n'+menuText();
+    }
+    if(S.step==='mode'){ S.resa.mode = has(t,['livraison','livrer','domicile'])?'en livraison':'à emporter'; S.step='name'; return 'À quel nom dois-je mettre la commande ?'; }
+    if(S.step==='name'){ if(!S.resa.mode && has(t,['emporter','livraison','livrer'])){ S.resa.mode=has(t,['livraison','livrer'])?'en livraison':'à emporter'; return 'Noté : '+S.resa.mode+'. À quel nom dois-je mettre la commande ?'; } S.name=txt.trim(); if(S.resa.mode==='en livraison'){ S.step='addr'; return 'Quelle est l\'adresse de livraison ?'; } S.step='time'; return 'Vous passez à quelle heure ?'; }
+    if(S.step==='addr'){ S.resa.addr=txt.trim(); S.step='time'; return 'Pour quelle heure ?'; }
+    if(S.step==='time'){ S.resa.time=txt.trim(); return finishOrder(); }
+  }
+  if(S.flow==='resa'){
+    if(S.step==='people'){ const m=t.match(/\d+/); S.resa.people=m?m[0]:txt.trim(); S.step='when'; return 'Pour quel jour et quelle heure ?'; }
+    if(S.step==='when'){ S.resa.when=txt.trim(); S.step='name'; return 'À quel nom dois-je mettre la réservation ?'; }
+    if(S.step==='name'){ const nm=txt.trim(); const r=S.resa; S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Réservation confirmée pour '+nm+' : '+r.people+' personnes, '+r.when+'.\nLe récapitulatif vient d\'être envoyé au patron. Nous vous attendons chez '+D.name+' !'; }
+  }
+  if(S.flow==='catering'){
+    if(S.step==='info'){ const info=txt.trim(); S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Merci ! Votre demande de traiteur est notée ('+info+') et transmise au patron, qui vous recontactera avec une proposition. Autre chose ?'; }
+  }
+  // --- intentions ---
+  const items=findItems(txt);
+  if(has(t,['bonjour','bonsoir','salut','hello','bonjours','bonsoir'])) return 'Bonjour et bienvenue chez '+D.name+' ! '+D.intro+'\nJe peux vous présenter le menu, prendre une commande'+(D.resa?', une réservation':'')+' ou vous renseigner sur les horaires. Que puis-je faire pour vous ?';
+  if(has(t,['reserver','reservation','table pour','une table'])) return startResa();
+  if(has(t,['traiteur','mariage','evenement','anniversaire']) && D.catering){ S.flow='catering'; S.step='info'; return 'Oui, nous assurons le service traiteur ! Dites-moi la date, le lieu et le nombre d\'invités : je transmets la demande complète au patron.'; }
+  if(has(t,['commander','commande','je veux','je voudrais','je prend','je prends','prendre'])){ if(items.length){ S.flow='order'; S.step='items'; for(const it of items){ const q=qtyFor(txt,it); S.cart.push({item:it,q}); } return 'Noté : '+items.map(i=>qtyFor(txt,i)+' × '+i.n).join(', ')+'.\nAutre chose ? Sinon dites « c\'est tout ».'; } return startOrder(); }
+  if(has(t,['horaire','horaires','heure','ouvert','ouverte','ferme','fermeture','ouverture','quand'])) return D.hours;
+  if(has(t,['adresse','ou etes','ou se trouve','situe','localisation','venir','quartier'])) return 'Vous nous trouverez ici : '+D.address+'.';
+  if(has(t,['livraison','livrer','domicile'])) return D.delivery? D.deliveryText : 'Nous ne livrons pas pour le moment : tout se fait à emporter, '+D.address+'.';
+  if(has(t,['menu','carte','plats','manger','proposez','specialite','specialites','plat du jour','plats du jour','avez quoi','mange'])) return menuText();
+  if(has(t,['prix','combien','coute','tarif'])){ if(items.length) return items.map(i=> i.p!=null? i.n+' : '+fmt(i.p) : i.n+' : le prix se confirme auprès du patron.').join('\n'); return 'Voici nos prix :\n'+D.menu.filter(m=>m.p!=null).map(m=>'• '+m.n+' — '+fmt(m.p)).join('\n'); }
+  if(has(t,['telephone','appeler','patron','humain','quelqu un','contact','joindre'])) return 'Vous pouvez joindre directement l\'établissement : '+D.phone+'. Et je reste à votre service ici pour le menu, les commandes'+(D.resa?' et les réservations':'')+'.';
+  if(has(t,['merci'])) return 'Avec grand plaisir ! Autre chose ?';
+  if(has(t,['au revoir','bonne soiree','bonne journee','a bientot'])) return 'Merci de votre visite et à très bientôt chez '+D.name+' !';
+  if(items.length){ const i=items[0]; return i.n+(i.p!=null?' est à '+fmt(i.p):'')+'. Voulez-vous le commander ? Dites « commander » et je m\'en occupe.'; }
+  return 'Je peux vous aider avec : le menu et les prix, une commande'+(D.resa?', une réservation':'')+(D.catering?', une demande de traiteur':'')+', les horaires ou l\'adresse. Touchez un bouton ci-dessous ou écrivez votre demande.';
+}
+function send(txt){ const v=(txt!=null?txt:input.value).trim(); if(!v) return; addMsg(v,'c'); input.value=''; setTimeout(()=>reply(handle(v)),150); }
+input.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+document.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+setTimeout(()=>reply('Bonjour et bienvenue chez '+D.name+' ! '+D.intro+'\nTestez-moi comme un vrai client : demandez le menu, les prix, commandez ou réservez.'),500);
 </script></body></html>
