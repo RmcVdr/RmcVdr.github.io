@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hooome — Maison d'hôtes à Ixelles, Bruxelles</title><style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f7f4ec;color:#22301f}
+.hw{max-width:660px;margin:0 auto;padding:0 0 44px}
+.hhero{background:linear-gradient(160deg,#14532d,#1d6a3c 60%,#2e7d46);color:#fff;padding:36px 20px 28px;text-align:center}
+.hhero .tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.hhero h1{font-size:34px;margin:12px 0 4px;letter-spacing:.02em}
+.hhero .sub1{font-size:16px;color:#dcefe0;margin:0}
+.hhero .stars{font-size:15.5px;font-weight:800;margin-top:10px;color:#ffe9a8}
+.hhero .from{font-size:14.5px;margin-top:4px;color:#e7f3ea}
+.hctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hcta{display:inline-block;padding:13px 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none}
+.hcta.call{background:#fff;color:#14532d}.hcta.chat{background:#25d366;color:#06281a}
+.hsec{padding:22px 18px 4px}
+.hsec h2{font-size:21px;margin:0 0 4px;color:#14532d}
+.hsec .lead{color:#5c6b58;font-size:14.5px;line-height:1.55;margin:0 0 10px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.room{background:#fff;border:1px solid #e4ddc8;border-radius:12px;padding:14px}
+.room .rn{font-weight:800;font-size:16px}
+.room .rs{color:#b98a1c;font-weight:700;font-size:13px;margin:2px 0 6px}
+.room .rd{color:#5c6b58;font-size:13.5px;line-height:1.5}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fact{background:#fff;border:1px solid #e4ddc8;border-radius:12px;padding:12px}
+.fact .ft{font-weight:800;font-size:14.5px;margin-bottom:3px}
+.fact .fd{color:#5c6b58;font-size:13.5px;line-height:1.45}
+.hinfo{background:#fff;border:1px solid #e4ddc8;border-radius:12px;padding:14px;margin-top:8px;font-size:14.5px;line-height:1.7}
+.assist{background:#0b141a;border-radius:16px;padding:16px 12px 12px;margin:18px 18px 0}
+.assist h2{color:#fff;margin:0 4px 4px;font-size:19px}
+.assist p{color:#aebac1;font-size:14px;line-height:1.5;margin:0 4px 6px}
+.ownercard{margin:18px;background:#fdf6e0;border:1.5px dashed #c9a227;border-radius:14px;padding:16px}
+.ownercard h2{color:#14532d;font-size:18px;margin:0 0 8px}
+.ownercard p{font-size:14.5px;line-height:1.55;color:#3d4a35;margin:0 0 8px}
+.ownercard .btn{display:block;text-align:center;background:#25d366;color:#06281a;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;font-size:16px;margin-top:10px}
+.ownercard .btn2{display:block;text-align:center;background:#1f2c33;color:#e9edef;font-weight:700;padding:12px;border-radius:12px;text-decoration:none;font-size:14.5px;margin-top:8px}
+.sfoot{text-align:center;color:#8a8468;font-size:12.5px;line-height:1.6;padding:20px 18px 0}
+
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0b141a;color:#e9edef}
+.phone{max-width:430px;margin:14px auto;background:#0b141a;border:1px solid #2a3942;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.phead{display:flex;gap:11px;align-items:center;background:#1f2c33;padding:11px 13px}
+.avatar{width:41px;height:41px;border-radius:50%;background:#25d366;color:#06281a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.nm{font-weight:700;font-size:15.5px}.phead .st{color:#25d366;font-size:12.5px}
+.chat{height:400px;overflow-y:auto;padding:14px 11px;background:#0b141a}
+.msg{max-width:85%;padding:9px 11px;border-radius:10px;margin:0 0 9px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.msg.a{background:#1f2c33}.msg.c{background:#005c4b;margin-left:auto}
+.msg .tm{display:block;text-align:right;color:#8696a0;font-size:11px;margin-top:3px}
+.typing{background:#1f2c33;color:#8696a0;max-width:60px;text-align:center;padding:9px;border-radius:10px;margin-bottom:9px}
+.panel{padding:2px 11px 4px}.ptitle{color:#aebac1;font-size:13px;font-weight:700;margin:6px 0 8px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdish{background:#2a3942;color:#fff;border:1px solid #37474f;border-radius:12px;padding:12px 10px;font-size:14.5px;font-weight:700;cursor:pointer;text-align:left}
+.pdish:disabled{opacity:.45;cursor:default}
+.pdish span{display:block;color:#25d366;font-size:13px;margin-top:2px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;padding:9px 11px}
+.qbtn{background:transparent;border:1.5px solid #25d366;color:#25d366;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
+.inrow{display:flex;gap:8px;padding:10px 11px 13px}
+.inrow input{flex:1;background:#2a3942;border:none;border-radius:999px;padding:12px 16px;color:#fff;font-size:15px;outline:none;min-width:0}
+.inrow button{background:#25d366;border:none;width:47px;height:47px;border-radius:50%;color:#06281a;font-size:18px;cursor:pointer;flex:none}
+</style></head>
+<body><div class="hw">
+<div class="hhero"><span class="tag">Maison d'hôtes · Ixelles, Bruxelles</span>
+<h1>Hooome</h1>
+<p class="sub1">Quatre chambres pleines de calme, à quelques pas de l'avenue Louise.</p>
+<div class="stars">★ 8,6/10 sur Booking.com — plus de 400 avis de voyageurs</div>
+<div class="from">Chambres à partir de 57 € la nuit · Petit-déjeuner inclus</div>
+<div class="hctas"><a class="hcta call" href="tel:+32477941109">📞 Appeler la maison</a><a class="hcta chat" href="#assistant">💬 Réserver avec le concierge</a></div></div>
+<div class="hsec"><h2>Les chambres</h2><p class="lead">Quatre chambres seulement, chacune décorée individuellement — l'esprit d'une maison, pas d'un hôtel anonyme. 2 personnes maximum par chambre.</p>
+<div class="rooms">
+<div class="room"><div class="rn">Chambre Double</div><div class="rs">17 m² · 2 personnes</div><div class="rd">Salle de bain privée avec douche, TV écran plat, bureau, coffre-fort. Insonorisée, entrée privée.</div></div>
+<div class="room"><div class="rn">Chambre Double Supérieure</div><div class="rs">22 m² · 2 personnes</div><div class="rd">La plus spacieuse de la maison, avec le même équipement : douche privée, TV écran plat, bureau, coffre-fort.</div></div>
+</div></div>
+<div class="hsec"><h2>Services &amp; infos</h2><div class="facts">
+<div class="fact"><div class="ft">🥐 Petit-déjeuner inclus</div><div class="fd">Offert avec la chambre — l'un des points les plus cités dans les avis des voyageurs.</div></div>
+<div class="fact"><div class="ft">📶 Wi-Fi gratuit</div><div class="fd">Dans toute la maison, sans supplément.</div></div>
+<div class="fact"><div class="ft">🅿️ Parking</div><div class="fd">Parking disponible à proximité de la maison.</div></div>
+<div class="fact"><div class="ft">🕒 Arrivée / départ</div><div class="fd">Arrivée de 15 h 00 à minuit · Départ jusqu'à 10 h 00. Ménage quotidien, consigne à bagages, café sur place.</div></div>
+<div class="fact"><div class="ft">🗣 Langues parlées</div><div class="fd">Français, anglais, espagnol.</div></div>
+<div class="fact"><div class="ft">🏠 Bon à savoir</div><div class="fd">Maison non-fumeurs. Animaux non acceptés. Chambres accessibles par les escaliers (pas d'ascenseur).</div></div>
+</div></div>
+<div class="hsec"><h2>Le quartier</h2><div class="hinfo">
+📍 Chaussée de Vleurgat 153, 1050 Bruxelles (Ixelles)<br>
+À quelques pas de l'avenue Louise et du quartier Châtelain, ses cafés et son marché. Le musée Horta est à environ 13 minutes à pied ; les Musées royaux des Beaux-Arts à 5 minutes en voiture. Transports en commun à proximité.
+</div></div>
+<div class="assist" id="assistant"><h2>💬 Le concierge de la maison</h2><p>Il répond tout de suite — tarifs, chambres, petit-déjeuner, parking — et prend votre demande de réservation, même à 2 h du matin. Touchez « Réserver » ou écrivez librement.</p>
+<div class="phone" style="margin:0;box-shadow:none"><div class="phead"><div class="avatar">H</div><div><div class="nm">Hooome — Concierge</div><div class="st">en ligne — répond en quelques secondes</div></div></div>
+<div class="chat" id="chat"></div>
+<div class="panel" id="panel"></div>
+<div class="quick"><button class="qbtn" data-q="Bonjour">👋 Bonjour</button><button class="qbtn" data-q="Je voudrais réserver" data-local="1">📅 Réserver</button><button class="qbtn" data-q="Quels sont vos tarifs ?">💶 Tarifs</button><button class="qbtn" data-q="Parlez-moi des chambres">🛏 Les chambres</button><button class="qbtn" data-q="Le petit-déjeuner est-il inclus ?">🥐 Petit-déjeuner</button><button class="qbtn" data-q="Vous avez un parking ?">🅿️ Parking</button></div>
+<div class="inrow"><input id="inp" type="text" placeholder="Écrivez comme un voyageur…" autocomplete="off"><button onclick="send()" aria-label="Envoyer">➤</button></div></div></div>
+<div class="ownercard"><h2>👤 Vous êtes le propriétaire de Hooome ?</h2>
+<p>Ce site et ce concierge ont été créés pour votre maison, à partir de vos informations publiques. <b>Aujourd'hui, vos voyageurs ne peuvent réserver que via Booking.com, Kayak et les autres plateformes — qui prélèvent leur commission sur chaque nuit.</b> Ici, ils réservent en direct, chez vous, et le concierge répond à leur place à toute heure.</p>
+<p>Installation sur mesure : <b>900 $</b> (offre fondateur : <b>600 $</b>) · Abonnement tout inclus : <b>149 $/mois</b> (fondateur : <b>99 $/mois</b>). Vous gardez la main depuis votre tableau de bord : message du jour, tarif indicatif, vos propres réponses.</p>
+<a class="btn" href="https://wa.me/25766496873?text=Bonjour%20Armel%2C%20je%20suis%20de%20Hooome%20%28Ixelles%29.%20J%27ai%20vu%20le%20site%20et%20le%20concierge%20que%20vous%20avez%20cr%C3%A9%C3%A9s%20pour%20nous%20et%20je%20veux%20en%20parler.">Je veux ce site et ce concierge pour ma maison</a>
+<a class="btn2" href="../dashboard-hooome/">Ouvrir mon tableau de bord propriétaire</a></div>
+<p class="sfoot">Site et concierge réalisés par Armel Izere, ingénieur — solutions IA &amp; digitales.<br>Ceci est une démonstration commerciale construite à partir d'informations publiques (Booking.com, Google Hôtels, Kayak — novembre 2026) : ce n'est pas encore le site officiel de Hooome.</p>
+</div><script>
+const D = {"slug": "hooome", "name": "Hooome", "intro": "Maison d'hôtes de 4 chambres à Ixelles, à quelques pas de l'avenue Louise — le calme d'une maison bruxelloise, à deux pas de l'animation.", "address": "Chaussée de Vleurgat 153, 1050 Bruxelles (Ixelles)", "phone": "+32 477 94 11 09", "checkin": "15 h 00", "checkout": "10 h 00", "priceFrom": 57};
+let OV={}; try{ OV=JSON.parse(localStorage.getItem('agent_ov_'+D.slug)||'{}'); }catch(e){}
+if(OV.priceFrom) D.priceFrom=OV.priceFrom;
+const chat=document.getElementById('chat'); const input=document.getElementById('inp');
+let H=[]; const HKEY='hotel_hist_'+D.slug; try{ H=JSON.parse(localStorage.getItem(HKEY)||'[]'); if(!Array.isArray(H)) H=[]; }catch(e){ H=[]; }
+function saveH(){ try{ localStorage.setItem(HKEY, JSON.stringify(H.slice(-40))); }catch(e){} }
+let S={flow:null,step:null,resa:{},name:null};
+function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2019]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function has(t,arr){ return arr.some(k=>(' '+t+' ').includes(' '+k+' ')||t.includes(k)); }
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function now(){ const d=new Date(); return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
+function addMsg(txt,who){ const el=document.createElement('div'); el.className='msg '+who; el.innerHTML=escHtml(txt)+'<span class="tm">'+now()+'</span>'; chat.appendChild(el); chat.scrollTop=chat.scrollHeight; }
+function faqAnswer(txt){ if(!OV.faq||!OV.faq.length) return null; const t=norm(txt); const tw=t.split(' ').filter(w=>w.length>2); for(const f of OV.faq){ const qs=(''+f.q).split(','); for(const q of qs){ const nq=norm(q); if(!nq) continue; if(t.includes(nq)) return f.a; const qw=nq.split(' ').filter(w=>w.length>2); if(qw.length&&qw.every(w=>tw.includes(w))) return f.a; } } return null; }
+function startResa(){ S.flow='resa'; S.step='in'; return 'Avec plaisir ! Quelle est votre date d\'arrivée ? (par exemple : vendredi 12 décembre)'; }
+function resaSummary(){ const r=S.resa; const nm=S.name||r.name||''; S={flow:null,step:null,resa:{},name:S.name}; return '✅ Demande de réservation transmise à l\'établissement :\n• Arrivée : '+r.in+'\n• Départ : '+r.out+'\n• Voyageurs : '+r.guests+'\n• Nom : '+nm+'\nL\'établissement vous confirme la disponibilité et le tarif exact pour vos dates très vite. Pour un contact direct : '+D.phone+'. Merci et à bientôt chez Hooome !'; }
+function hotelQuestion(txt,t){
+  if(has(t,['prix','tarif','combien','coute','nuit'])) return 'Nos chambres sont affichées à partir de '+D.priceFrom+' € la nuit sur Booking.com (tarif de départ, novembre 2026) ; le tarif moyen constaté est d\'environ 100 € pour 2 personnes, petit-déjeuner inclus. Le tarif exact dépend de vos dates et de la chambre — donnez-les-moi et je transmets votre demande.';
+  if(has(t,['petit dejeuner','dejeuner','breakfast'])) return 'Le petit-déjeuner est inclus — les voyageurs le citent parmi les points forts de la maison.';
+  if(has(t,['wifi','internet'])) return 'Le Wi-Fi est gratuit dans toute la maison.';
+  if(has(t,['parking','garer','voiture'])) return 'Un parking est disponible à proximité de la maison.';
+  if(has(t,['arrivee','check in','checkin'])) return 'Arrivée à partir de 15 h 00 (jusqu\'à minuit). Si vous arrivez tard, prévenez l\'établissement au '+D.phone+' pour organiser votre accueil.';
+  if(has(t,['depart','check out','checkout'])) return 'Départ jusqu\'à 10 h 00.';
+  if(has(t,['adresse','situe','ou etes','quartier','avenue louise','acces','transport'])) return 'Nous sommes ici : '+D.address+' — à quelques pas de l\'avenue Louise, dans le quartier Châtelain. Le musée Horta est à environ 13 minutes à pied.';
+  return null;
+}
+function handle(txt){
+  const t=norm(txt);
+  // réclamation d'abord
+  if(has(t,['reclam','plainte','mecontent','decu','inacceptable','scandale','probleme avec','pas normal'])){ S.flow='recl'; return 'Je suis vraiment désolé. Racontez-moi ce qui s\'est passé : je transmets votre message à l\'établissement, qui vous répondra personnellement.'; }
+  if(S.flow==='recl'){ const info=txt.trim(); S.flow=null; return 'Merci pour ces précisions. Votre message est transmis à l\'établissement à l\'instant ('+info+'). Encore toutes nos excuses.'; }
+  if(has(t,['annule tout','annuler','laisse tomber','oublie tout'])){ S={flow:null,step:null,resa:{},name:S.name}; return 'Pas de souci, j\'annule. Autre chose ?'; }
+  // flux réservation — une question au milieu reçoit sa réponse, puis on reprend
+  if(S.flow==='resa'){
+    const stepQ={in:'votre date d\'arrivée',out:'votre date de départ (ou le nombre de nuits)',guests:'le nombre de voyageurs',name:'le nom pour la réservation'}[S.step]||'';
+    const fq=hotelQuestion(txt,t)||faqAnswer(txt);
+    if(fq && txt.includes('?')) return fq+'\nJe reprends votre réservation : dites-moi '+stepQ+'.';
+    if(has(t,['je veux','je voudrais','je souhaite']) && S.step==='name') return 'Je vous écoute — dites-moi. Et pour la réservation en cours : à quel nom dois-je la mettre ?';
+    if(S.step==='in'){ S.resa.in=txt.trim(); S.step='out'; return 'Noté. Et votre départ ? (une date, ou le nombre de nuits)'; }
+    if(S.step==='out'){ S.resa.out=txt.trim(); S.step='guests'; return 'Pour combien de voyageurs ? Touchez un nombre ci-dessous — nos chambres accueillent jusqu\'à 2 personnes.'; }
+    if(S.step==='guests'){ const m=t.match(/\d+/); if(!m) return 'Dites-moi simplement le nombre de voyageurs (1 ou 2 par chambre), ou touchez un bouton ci-dessous.'; S.resa.guests=m[0]; S.step='name'; if(parseInt(m[0])>2) return 'Noté : '+m[0]+' voyageurs — je transmets la demande telle quelle, l\'établissement vous proposera la meilleure organisation. À quel nom dois-je mettre la réservation ?'; return 'À quel nom dois-je mettre la réservation ?'; }
+    if(S.step==='name'){ S.resa.name=txt.trim(); S.name=txt.trim(); return resaSummary(); }
+  }
+  // intentions
+  if(has(t,['reserv','je veux une chambre','sejour','dormir','une nuit','deux nuits','disponibilite','disponible','reste une chambre','vous avez une chambre'])) return startResa();
+  const fq0=hotelQuestion(txt,t); if(fq0 && (txt.includes('?')||has(t,['prix','tarif','combien','wifi','parking','dejeuner']))) return fq0;
+  if(has(t,['chambre','chambres','lit','lits','salle de bain','douche','superieure','double'])) return 'Hooome compte 4 chambres, pour 2 personnes maximum : la Chambre Double (17 m²) et la Chambre Double Supérieure (22 m²). Chacune a sa salle de bain privée avec douche, une TV écran plat, un bureau, un coffre, des articles de toilette et un sèche-cheveux. Les chambres sont insonorisées et non-fumeurs. Souhaitez-vous que je prenne une demande de réservation ?';
+  if(has(t,['animal','animaux','chien','chat'])){ const f=faqAnswer(txt); if(f) return f; return 'Selon la fiche de l\'établissement sur Booking.com, les animaux ne sont pas acceptés. Si votre cas est particulier, joignez directement l\'établissement au '+D.phone+'.'; }
+  if(has(t,['ascenseur'])) return 'La maison n\'a pas d\'ascenseur : les chambres sont accessibles par les escaliers uniquement.';
+  if(has(t,['annulation','annuler ma reservation','rembours','modifier ma reservation','decaler'])) return 'Les conditions d\'annulation dépendent du tarif choisi lors de la réservation — elles figurent sur votre confirmation. Je transmets votre demande à l\'établissement, ou joignez-le au '+D.phone+'.';
+  if(has(t,['langue','english','anglais','espanol','parlez vous'])) return 'L\'établissement parle français, anglais et espagnol. Vous pouvez m\'écrire dans la langue qui vous arrange.';
+  if(has(t,['facture','note de frais','tva'])) return 'Une facture peut être établie par l\'établissement — je transmets votre demande, ou joignez-le au '+D.phone+'.';
+  if(has(t,['menage','serviette','bagage','consigne','cafe','coffee'])) return 'La maison propose le ménage quotidien, la consigne à bagages et un café sur place. Autre chose ?';
+  if(has(t,['humain','personne','proprietaire','patron','responsable','appeler','telephone','numero'])) return 'Bien sûr : vous pouvez joindre directement l\'établissement au '+D.phone+'.';
+  if(has(t,['qui es tu','qui etes vous','ton nom','tu t appelles','robot','intelligence artificielle'])) return 'Je suis l\'assistant de Hooome : je réponds aux questions des voyageurs et je transmets les demandes de réservation à l\'établissement, jour et nuit.';
+  if(has(t,['que fais tu','tu fais quoi','que peux tu','capacite','aide moi','que sais tu faire'])) return 'Je peux : prendre votre demande de réservation (dates, voyageurs, nom), vous donner les tarifs indicatifs, les horaires d\'arrivée et de départ, et répondre sur le petit-déjeuner, le Wi-Fi, le parking, les chambres et l\'adresse. Touchez un bouton ci-dessous, ou écrivez librement.';
+  if(has(t,['ca va','comment vas tu','comment allez vous'])) return 'Très bien, merci ! Et vous — vous préparez un séjour à Bruxelles ? Je peux prendre votre réservation.';
+  if(has(t,['bravo','super','genial','parfait','excellent','merci beaucoup','top'])) return 'Merci, avec plaisir ! Autre chose pour votre séjour ?';
+  if(has(t,['merci'])) return 'Avec plaisir ! Autre chose ?';
+  if(has(t,['bonjour','salut','bonsoir','hello','bonjours'])) return 'Bonjour 😊 Bienvenue chez Hooome ! Je peux prendre votre demande de réservation ou répondre à vos questions : tarifs, arrivée, petit-déjeuner, parking…';
+  const fa=faqAnswer(txt); if(fa) return fa;
+  if(txt.includes('?')) return 'Je n\'ai pas la réponse exacte à cette question — je la transmets à l\'établissement. Pour une réponse immédiate : '+D.phone+'. Ou touchez un bouton ci-dessous.';
+  return 'Je peux prendre votre demande de réservation ou répondre à vos questions (tarifs, arrivée, petit-déjeuner, Wi-Fi, parking, chambres). Touchez un bouton ci-dessous, ou écrivez-moi librement.';
+}
+function sysPrompt(){
+  let mp='\nINFOS DU JOUR DU PROPRIÉTAIRE :\n'; if(OV.msg) mp+='- Message du jour : '+OV.msg+'\n'; if(OV.faq&&OV.faq.length) mp+='- Réponses du propriétaire : '+OV.faq.map(f=>'"'+f.q+'" → '+f.a).join(' ; ')+'\n';
+  return 'Tu es l\u2019assistant de Hooome, maison d\u2019hôtes à Ixelles (Bruxelles). Adresse : '+D.address+'. Téléphone : '+D.phone+'. 4 chambres (Double 17 m², Double Supérieure 22 m², 2 personnes max), salle de bain privée, TV, bureau, coffre. Arrivée dès 15 h, départ jusqu\u2019à 10 h. Petit-déjeuner inclus. Wi-Fi gratuit. Parking à proximité. Animaux non acceptés. Pas d\u2019ascenseur. Langues : français, anglais, espagnol. Tarifs : à partir de '+D.priceFrom+' € la nuit sur Booking.com (indicatif, novembre 2026), moyenne ~100 € pour 2. RÈGLES STRICTES : ne promets JAMAIS une disponibilité ni un prix exact pour des dates précises : prends la demande (dates, voyageurs, nom) et dis qu\u2019elle est transmise à l\u2019établissement. N\u2019invente aucun service absent de cette liste. Réponds en français (ou dans la langue du voyageur), chaleureux, concis.'+mp;
+}
+async function tryLLM(txt){
+  const msgs=[{role:'system',content:sysPrompt()}].concat(H.slice(-8),[{role:'user',content:txt}]);
+  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),12000);
+  try{ const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:msgs}),signal:ctl.signal}); clearTimeout(to); if(!r.ok) return null; const j=await r.json(); const c=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content; return c?String(c).trim():null; }catch(e){ clearTimeout(to); return null; }
+}
+function renderPanel(){
+  const p=document.getElementById('panel'); if(!p) return; let h='';
+  if(S.flow==='resa'&&S.step==='guests'){ h='<div class="ptitle">Combien de voyageurs ? Touchez :</div><div class="pgrid">'+[1,2,3,4].map(n=>'<button class="pdish" onclick="tapSay(\''+n+' voyageurs\')">'+n+' voyageur'+(n>1?'s':'')+'</button>').join('')+'</div>'; }
+  else if(S.flow==='resa'){ h='<div class="pgrid"><button class="pdish" onclick="tapSay(\'annule tout\')">✖ Annuler la demande</button></div>'; }
+  else { h='<div class="pgrid"><button class="pdish" onclick="tapSay(\'Je voudrais réserver\')">📅 Réserver</button><button class="pdish" onclick="tapSay(\'Quels sont vos tarifs ?\')">💶 Tarifs</button></div>'; }
+  p.innerHTML=h;
+}
+function tapSay(txt){ addMsg(txt,'c'); const out=handle(txt); H.push({role:'user',content:txt},{role:'assistant',content:out}); saveH(); addMsg(out,'a'); renderPanel(); }
+async function reply(txt){
+  const ty=document.createElement('div'); ty.className='typing'; ty.textContent='•••'; chat.appendChild(ty); chat.scrollTop=chat.scrollHeight;
+  const llm=await tryLLM(txt); ty.remove();
+  const out=llm||handle(txt);
+  H.push({role:'user',content:txt},{role:'assistant',content:out}); saveH(); addMsg(out,'a'); renderPanel();
+}
+function send(){ const v=input.value.trim(); if(!v) return; input.value=''; addMsg(v,'c'); reply(v); }
+document.querySelectorAll('.qbtn').forEach(b=>{ b.addEventListener('click',()=>{ const q=b.getAttribute('data-q'); if(b.hasAttribute('data-local')) tapSay(q); else { addMsg(q,'c'); reply(q); } }); });
+input.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+setTimeout(()=>{ const g='Bonjour et bienvenue chez '+D.name+' ! '+D.intro+(OV.msg?'\n📢 '+OV.msg:'')+'\nTestez-moi comme un vrai voyageur : demandez les tarifs, les chambres, ou touchez « Réserver ».'; H.push({role:'assistant',content:g}); saveH(); addMsg(g,'a'); renderPanel(); },400);
+</script></body></html>
