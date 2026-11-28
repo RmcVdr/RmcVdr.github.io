@@ -97,6 +97,7 @@ function startOrder(){ S.flow='order'; S.step='items'; if(LASTITEM){ const it=LA
 function startResa(){ S.flow='resa'; S.step='people'; return 'Avec plaisir ! Pour combien de personnes ?'; }
 function finishOrder(){ const sum=cartText(); const mode=S.resa.mode||'à emporter'; const nm=S.name?(' pour '+S.name):''; const tm=S.resa.time?(', '+S.resa.time):''; S={flow:null,step:0,cart:[],resa:{},name:null}; LASTITEM=null; return 'Commande confirmée'+nm+' ('+mode+tm+') :\n'+sum+'\nLe récapitulatif vient d\'être envoyé au patron. Merci et à très vite chez '+D.name+' !'; }
 function lastAsked(){ for(let i=H.length-1;i>=0;i--){ if(H[i].role==='assistant'){ const c=norm(H[i].content); if(c.includes('quel nom')||c.includes('votre nom')||c.includes('a quel nom')) return 'name'; if(c.includes('adresse de livraison')||c.includes('votre adresse')) return 'addr'; if(c.includes('quelle heure')||c.includes('a quelle heure')||c.includes('pour quelle heure')||c.includes('retirer la commande')) return 'time'; if(c.includes('combien de personnes')) return 'people'; return null; } } return null; }
+function lastAText(){ for(let i=H.length-1;i>=0;i--){ if(H[i].role==='assistant') return norm(H[i].content); } return ''; }
 function handle(txt){
   const t=norm(txt);
   // --- réponse courte à une question posée (par l'un ou l'autre cerveau) ---
@@ -109,6 +110,12 @@ function handle(txt){
     if(askedQ==='addr' && S.cart.length){ S.flow='order'; S.resa.addr=txt.trim(); S.step='time'; return 'Adresse notée. Pour quelle heure ?'; }
     if(askedQ==='time' && (S.flow==='order'||S.cart.length)){ S.resa.time=txt.trim(); return finishOrder(); }
     if(askedQ==='people' && /^\d+$/.test(t)){ S.flow='resa'; S.resa.people=t; S.step='when'; return 'Pour quel jour et quelle heure ?'; }
+  }
+  const la=lastAText();
+  const qYN = la && (la.includes('souhaitez vous')||la.includes('voulez vous')||la.includes('je vous en prepare')||la.includes('je vous le prepare')||la.includes('ca vous dit')||la.includes('on y va'));
+  if(qYN && !flowBusy){
+    if(/^(oui|oui merci|d accord|ok|vas y|allez|bien sur|volontiers)$/.test(t)){ if(la.includes('vegetarien')) NOTE='Plat végétarien (préparé à la demande)'; return startOrder(); }
+    if(/^(non|non merci|pas vraiment|plus tard)$/.test(t)) return 'Pas de souci ! Autre chose : le menu, les horaires, ou une question ?';
   }
   if(has(t,['annule tout','annuler','laisse tomber','je ne veux plus','oublie tout','tout annuler'])){ S={flow:null,step:0,cart:[],resa:{},name:S.name}; return 'Pas de souci, j\'annule tout. Autre chose ?'; }
   // --- flux en cours ---
@@ -157,7 +164,7 @@ function handle(txt){
   if(has(t,['au revoir','bonne soiree','bonne journee','a bientot'])) return 'Merci de votre visite et à très bientôt chez '+D.name+' !';
   if(has(t,['qui es tu','t es qui','tu es qui','qui etes vous','un robot','une ia','intelligence artificielle','ton nom','tu t appelles','comment tu t appelles'])) return 'Je suis l\'assistant de '+D.name+' : je réponds aux clients ici même, je présente le menu et les prix, je prends les commandes'+(D.resa?' et les réservations':'')+' et je transmets tout au patron. Pour parler à une personne de l\'équipe : '+D.phone+'.';
   if(has(t,['tu fais quoi','que fais tu','vous faites quoi','tu sers a quoi','a quoi tu sers','que peux tu','tu peux faire quoi','vous pouvez faire quoi'])) return 'Je m\'occupe des clients de '+D.name+' : menu et prix en direct, commandes complètes avec le total, '+(D.resa?'réservations, ':'')+(D.catering?'demandes de traiteur, ':'')+'horaires, adresse — et je transmets au patron ce qui le dépasse, comme les réclamations. Essayez : demandez-moi le menu, ou commandez un plat.';
-  if(has(t,['recommande','conseille','meilleur plat','plus populaire','plat prefere','je prends quoi','je mange quoi','c est bon'])){ const star=D.menu.find(m=>m.p!=null)||D.menu[0]; return 'Le choix que nos clients préfèrent : '+star.n+(star.p!=null?' ('+fmt(star.p)+')':'')+'. C\'est une valeur sûre. Je vous le prépare ? Dites « commander ».'; }
+  if(has(t,['recommande','conseille','meilleur plat','plus populaire','plat prefere','je prends quoi','je mange quoi','c est bon'])){ const star=D.menu.find(m=>m.p!=null)||D.menu[0]; LASTITEM=star; return 'Le choix que nos clients préfèrent : '+star.n+(star.p!=null?' ('+fmt(star.p)+')':'')+'. C\'est une valeur sûre. Je vous le prépare ? Dites « commander ».'; }
   if(has(t,['trop cher','c est cher','un peu cher','vraiment cher','pas cher'])){ const cheap=D.menu.filter(m=>m.p!=null).sort((a,b)=>a.p-b.p)[0]; return 'Je comprends. Nos prix restent doux : '+(cheap?('à partir de '+fmt(cheap.p)+' pour '+cheap.n+'. '):'')+'Et chaque plat est préparé à la commande, en portions généreuses. Vous voulez que je vous présente la carte ?'; }
   if(has(t,['payer','paiement','paye','regler','acceptez la carte','carte bancaire','carte de credit'])) return 'Pour le paiement, le patron vous confirme les moyens acceptés au comptoir — je note votre commande et il s\'occupe du reste avec vous. Vous pouvez aussi le joindre au '+D.phone+'.';
   if(has(t,['enfant','bebe','poussette'])) return 'Les familles sont les bienvenues chez '+D.name+' ! Pour une demande précise (chaise bébé, portion enfant), dites-le-moi : je le note sur votre demande pour que l\'équipe prépare votre venue.';
