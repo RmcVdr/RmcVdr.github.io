@@ -101,6 +101,17 @@ function startResa(){ S.flow='resa'; S.step='people'; return 'Avec plaisir ! Pou
 function finishOrder(){ const sum=cartText(); const mode=S.resa.mode||'à emporter'; const nm=S.name?(' pour '+S.name):''; const tm=S.resa.time?(', '+S.resa.time):''; S={flow:null,step:0,cart:[],resa:{},name:null}; LASTITEM=null; return 'Commande confirmée'+nm+' ('+mode+tm+') :\n'+sum+'\nLe récapitulatif vient d\'être envoyé au patron. Merci et à très vite chez '+D.name+' !'; }
 function lastAsked(){ for(let i=H.length-1;i>=0;i--){ if(H[i].role==='assistant'){ const c=norm(H[i].content); if(c.includes('quel nom')||c.includes('votre nom')||c.includes('a quel nom')) return 'name'; if(c.includes('adresse de livraison')||c.includes('votre adresse')) return 'addr'; if(c.includes('quelle heure')||c.includes('a quelle heure')||c.includes('pour quelle heure')||c.includes('retirer la commande')) return 'time'; if(c.includes('combien de personnes')) return 'people'; return null; } } return null; }
 function lastAText(){ for(let i=H.length-1;i>=0;i--){ if(H[i].role==='assistant') return norm(H[i].content); } return ''; }
+function flowQuestion(txt,t,onlyQ){
+  if(onlyQ && !txt.includes('?')) return null;
+  if(!txt.includes('?') && !has(t,['prix','combien','coute','horaires','horaire','adresse','situe','menu','carte','composition','ingredient'])) return null;
+  if(has(t,['composition','ingredient','c est quoi'])){ const ci=findItems(txt)[0]||LASTITEM; if(ci) return ci.n+' : '+(ci.d||'c\'est la préparation de la maison')+'.'; return null; }
+  if(has(t,['prix','combien','coute','total'])){ const pr=D.menu.filter(m=>m.p!=null); if(pr.length) return 'Voici nos prix :\n'+pr.map(m=>'• '+m.n+' — '+fmt(m.p)).join('\n')+(D.menu.some(m=>m.p==null)?'\n(Le patron confirme en direct le prix des autres plats.)':''); return null; }
+  if(has(t,['horaires','horaire','ouvert','ferme'])) return 'Nos horaires : '+D.hours+'.';
+  if(has(t,['adresse','situe','ou etes','quartier'])) return 'Nous sommes ici : '+D.address+'.';
+  if(has(t,['menu','carte'])) return menuText();
+  if(txt.includes('?')) return 'Bonne question — je la transmets au patron, qui vous répondra. En attendant, vous pouvez joindre directement l\'établissement au '+D.phone+'.';
+  return null;
+}
 function handle(txt){
   const t=norm(txt);
   // --- réponse courte à une question posée (par l'un ou l'autre cerveau) ---
@@ -121,25 +132,29 @@ function handle(txt){
     if(/^(non|non merci|pas vraiment|plus tard)$/.test(t)) return 'Pas de souci ! Autre chose : le menu, les horaires, ou une question ?';
   }
   if(has(t,['annule tout','annuler','laisse tomber','je ne veux plus','oublie tout','tout annuler'])){ S={flow:null,step:0,cart:[],resa:{},name:S.name}; return 'Pas de souci, j\'annule tout. Autre chose ?'; }
+  // --- le client change de sujet : son intention nouvelle gagne sur l'étape en cours ---
+  if(S.flow==='order' && S.step!=='items' && has(t,['commander','commande','je prends','je vais prendre','rajoute','ajoute']) && !findItems(txt).length){ S.step='items'; return S.cart.length? 'On reprend votre commande :\n'+cartText()+'\nAutre chose ? Sinon dites « c\'est tout ».' : startOrder(); }
+  if(S.flow==='order' && S.step!=='items' && has(t,['reserver','reservation'])){ return startResa()+' (Je mets la commande de côté — dites « commander » pour y revenir.)'; }
+  if(S.flow==='resa' && has(t,['commander','commande']) && !findItems(txt).length){ S.flow=null; return startOrder(); }
   // --- flux en cours ---
   if(S.flow==='order'){
     if(S.step==='items'){
       if(txt.includes('?') && has(t,['composition','c est quoi','ingredient','dedans','contient'])){ const ci=findItems(txt)[0]||LASTITEM; const ans=ci? (ci.n+' : '+(ci.d||'c\'est la préparation de la maison')+'. La recette exacte est celle de la cuisine — pour un ingrédient précis, le patron confirme au '+D.phone+'.') : 'Dites-moi le nom du plat et je vous décris sa composition.'; return ans+'\n(Votre commande reste ouverte : ajoutez un plat, ou dites « c\'est tout ».)'; }
       if(txt.includes('?') && has(t,['prix','combien','coute','total'])){ return (S.cart.length? cartText() : 'Rien n\'est encore noté.')+'\nOn continue ? Ajoutez un plat, ou dites « c\'est tout ».'; }
-      if(has(t,['c est tout','termine','terminer','fini','confirme','confirmer','valider','ca sera tout','c est tout merci'])){ if(!S.cart.length){ S.flow=null; return 'Aucun plat noté — commande annulée. Écrivez « commander » quand vous voulez.'; } if(D.delivery){ S.step='mode'; return cartText()+'\nC\'est à emporter ou en livraison ?'; } S.step='name'; return cartText()+'\nÀ quel nom dois-je mettre la commande ?'; }
+      if(has(t,['c est tout','termine','terminer','fini','confirme','confirmer','valider','ca sera tout','c est tout merci'])){ if(!S.cart.length){ S.flow=null; return 'Aucun plat noté — commande annulée. Écrivez « commander » quand vous voulez.'; } if(D.delivery && !S.resa.mode){ S.step='mode'; return cartText()+'\nC\'est à emporter ou en livraison ?'; } if(!S.name){ S.step='name'; return cartText()+'\nÀ quel nom dois-je mettre la commande ?'; } S.step='time'; return cartText()+'\nVous passez à quelle heure ?'; }
       const items=findItems(txt); if(items.length) return addToOrder(items, txt);
       if(has(t,['commande','commander'])) return 'Je vous écoute : dites-moi les plats et les quantités (ex. « 2 mafé »), puis « c\'est tout » quand vous avez terminé.';
       const sugg=closestItem(txt); return 'Je n\'ai pas reconnu ce plat dans notre carte.'+(sugg?'\nVouliez-vous dire « '+sugg.n+' » ? Dites son nom et je l\'ajoute.':'')+'\nVoici ce que nous proposons :\n'+menuText();
     }
-    if(S.step==='mode'){ S.resa.mode = has(t,['livraison','livrer','domicile'])?'en livraison':'à emporter'; if(S.name){ S.step='time'; return 'Noté : '+S.resa.mode+'. Vous passez à quelle heure ?'; } S.step='name'; return 'À quel nom dois-je mettre la commande ?'; }
-    if(S.step==='name'){ if(!S.resa.mode && has(t,['emporter','livraison','livrer'])){ S.resa.mode=has(t,['livraison','livrer'])?'en livraison':'à emporter'; return 'Noté : '+S.resa.mode+'. À quel nom dois-je mettre la commande ?'; } S.name=txt.trim(); if(S.resa.mode==='en livraison'){ S.step='addr'; return 'Quelle est l\'adresse de livraison ?'; } S.step='time'; return 'Vous passez à quelle heure ?'; }
-    if(S.step==='addr'){ S.resa.addr=txt.trim(); S.step='time'; return 'Pour quelle heure ?'; }
-    if(S.step==='time'){ S.resa.time=txt.trim(); return finishOrder(); }
+    if(S.step==='mode'){ const fq=flowQuestion(txt,t,false); if(fq) return fq+'\nJe reprends votre commande : c\'est à emporter ou en livraison ?'; if(has(t,['livraison','livrer','domicile'])) S.resa.mode='en livraison'; else if(has(t,['emporter','sur place','venir chercher','recuperer','a emporter'])) S.resa.mode='à emporter'; else return 'Je n\'ai pas bien compris : c\'est à emporter ou en livraison ? Touchez un bouton ci-dessous, si vous préférez.'; if(S.name){ S.step='time'; return 'Noté : '+S.resa.mode+'. Vous passez à quelle heure ?'; } S.step='name'; return 'Noté : '+S.resa.mode+'. À quel nom dois-je mettre la commande ?'; }
+    if(S.step==='name'){ const fq=flowQuestion(txt,t,false); if(fq) return fq+'\nJe reprends : à quel nom dois-je mettre la commande ?'; if(has(t,['menu','carte'])) return menuText()+'\nJe reprends : à quel nom dois-je mettre la commande ?'; if(has(t,['je veux','je voudrais','je souhaite'])) return 'Je vous écoute — dites-moi ce qui vous ferait plaisir. Et pour la commande en cours : à quel nom dois-je la mettre ?'; if(!S.resa.mode && has(t,['emporter','livraison','livrer'])){ S.resa.mode=has(t,['livraison','livrer'])?'en livraison':'à emporter'; return 'Noté : '+S.resa.mode+'. À quel nom dois-je mettre la commande ?'; } S.name=txt.trim(); if(S.resa.mode==='en livraison'){ S.step='addr'; return 'Quelle est l\'adresse de livraison ?'; } S.step='time'; return 'Vous passez à quelle heure ?'; }
+    if(S.step==='addr'){ const fq=flowQuestion(txt,t,true); if(fq) return fq+'\nJe reprends : quelle est l\'adresse de livraison ?'; S.resa.addr=txt.trim(); S.step='time'; return 'Pour quelle heure ?'; }
+    if(S.step==='time'){ const fq=flowQuestion(txt,t,true); if(fq) return fq+'\nJe reprends : pour quelle heure ?'; S.resa.time=txt.trim(); return finishOrder(); }
   }
   if(S.flow==='resa'){
-    if(S.step==='people'){ const m=t.match(/\d+/); S.resa.people=m?m[0]:txt.trim(); S.step='when'; return 'Pour quel jour et quelle heure ?'; }
-    if(S.step==='when'){ S.resa.when=txt.trim(); S.step='name'; return 'À quel nom dois-je mettre la réservation ?'; }
-    if(S.step==='name'){ const nm=txt.trim(); const r=S.resa; S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Réservation confirmée pour '+nm+' : '+r.people+' personnes, '+r.when+'.\nLe récapitulatif vient d\'être envoyé au patron. Nous vous attendons chez '+D.name+' !'; }
+    if(S.step==='people'){ const fq=flowQuestion(txt,t,false); if(fq) return fq+'\nJe reprends : pour combien de personnes ?'; const m=t.match(/\d+/); S.resa.people=m?m[0]:txt.trim(); S.step='when'; return 'Pour quel jour et quelle heure ?'; }
+    if(S.step==='when'){ const fq=flowQuestion(txt,t,true); if(fq) return fq+'\nJe reprends : pour quel jour et quelle heure ?'; S.resa.when=txt.trim(); S.step='name'; return 'À quel nom dois-je mettre la réservation ?'; }
+    if(S.step==='name'){ const fq=flowQuestion(txt,t,false); if(fq) return fq+'\nJe reprends : à quel nom dois-je mettre la réservation ?'; if(has(t,['menu','carte'])) return menuText()+'\nJe reprends : à quel nom dois-je mettre la réservation ?'; if(has(t,['je veux','je voudrais','je souhaite'])) return 'Je vous écoute — dites-moi. Et pour la réservation en cours : à quel nom dois-je la mettre ?'; const nm=txt.trim(); const r=S.resa; S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Réservation confirmée pour '+nm+' : '+r.people+' personnes, '+r.when+'.\nLe récapitulatif vient d\'être envoyé au patron. Nous vous attendons chez '+D.name+' !'; }
   }
   if(S.flow==='catering'){
     if(S.step==='info'){ const info=txt.trim(); S={flow:null,step:0,cart:[],resa:{},name:null}; return 'Merci ! Votre demande de traiteur est notée ('+info+') et transmise au patron, qui vous recontactera avec une proposition. Autre chose ?'; }

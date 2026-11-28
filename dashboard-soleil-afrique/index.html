@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau de bord — Au Soleil d&#x27;Afrique</title><style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0b141a;color:#e9edef}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+.badge{display:inline-block;background:#005c4b;color:#a7f3d0;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+h1{font-size:23px;margin:12px 0 4px} .sub{color:#aebac1;font-size:14.5px;line-height:1.5;margin:0 0 6px}
+.card{background:#1f2c33;border-radius:14px;padding:16px;margin-top:14px}
+.card h2{font-size:16.5px;margin:0 0 10px}
+label{display:block;font-size:13px;color:#aebac1;margin:12px 0 5px;font-weight:600}
+input[type=text],input[type=number]{width:100%;background:#2a3942;border:1px solid #37474f;border-radius:10px;padding:11px 12px;color:#fff;font-size:15px;outline:none}
+.item{border-top:1px solid #2a3942;padding:10px 0}
+.item:first-of-type{border-top:none}
+.item .nm{font-weight:700;font-size:15px}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row .grow{flex:1}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#e9edef;padding-bottom:11px;white-space:nowrap}
+.chk input{width:19px;height:19px;accent-color:#25d366}
+.btn{display:block;width:100%;text-align:center;background:#25d366;color:#06281a;font-weight:800;font-size:16px;padding:14px;border:none;border-radius:12px;cursor:pointer;margin-top:16px}
+.btn2{display:block;width:100%;text-align:center;background:transparent;color:#25d366;border:1px solid #25d366;font-weight:700;font-size:15px;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px;cursor:pointer}
+.saved{display:none;background:#005c4b;color:#d1fae5;border-radius:10px;padding:12px;font-size:14.5px;margin-top:14px;text-align:center;font-weight:600}
+.note{background:#33270a;border:1px solid #6b5518;color:#f5d78e;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px;line-height:1.5}
+.foot{color:#8696a0;font-size:12.5px;margin-top:24px;text-align:center}
+</style></head>
+<body><div class="wrap">
+<span class="badge">Tableau de bord du patron</span>
+<h1>Au Soleil d&#x27;Afrique</h1>
+<p class="sub">C'est ici que <b>vous</b> gardez la main sur votre agent : le plat du jour, les prix, les ruptures. Vous mettez à jour en quelques secondes, depuis votre téléphone — et votre agent répond juste, immédiatement, avec VOS informations du moment. Fini les informations périmées des sites et de Google.</p>
+<div class="card"><h2>📢 Message du jour</h2>
+<label>Annonce que l'agent transmet aux clients (fermeture exceptionnelle, événement, promotion…)</label>
+<input type="text" id="f_msg" placeholder="Ex. : fermé exceptionnellement à 18 h aujourd'hui">
+</div>
+<div class="card"><h2>🍽️ Votre carte, aujourd'hui</h2><div id="items"></div>
+<p style="color:#8696a0;font-size:13px;margin:10px 0 0">Pour les plats « du jour », écrivez le contenu réel du jour : c'est ce que l'agent répondra quand un client demande « c'est quoi l'entrée du jour ? ».</p></div>
+<div class="card"><h2>❓ Vos questions &amp; réponses, à vous</h2>
+<p style="color:#aebac1;font-size:14px;line-height:1.5;margin:0">Ce ne sont pas MES questions : ce sont les vôtres. Ajoutez les questions que VOS clients vous posent souvent — terrasse, chèques-repas, anniversaires, groupes, parking, wifi… — avec la réponse que l'agent doit donner, <b>dans vos mots</b>. Vous pouvez ajouter n'importe quelle information que vous voulez faire connaître.</p>
+<div id="faqList"></div>
+<button class="btn2" onclick="addFaq('','')">＋ Ajouter une question</button></div>
+<button class="btn" onclick="save()">Enregistrer — l'agent utilise ces informations dès maintenant</button>
+<div class="saved" id="saved">✅ Enregistré ! Votre agent répond déjà avec ces informations. Touchez le bouton ci-dessous et testez-le.</div>
+<a class="btn2" href="../demo-soleil-afrique/">Tester l'agent comme un client →</a>
+<button class="btn2" onclick="resetAll()">Réinitialiser (revenir aux informations publiques)</button>
+<div class="note">Démonstration : sur cette page de test, vos réglages sont conservés sur ce téléphone, dans ce navigateur — testez l'agent depuis le même appareil. Dans la version installée, ils sont enregistrés sur le compte de votre commerce et l'agent les lit en direct, partout.</div>
+<p class="foot">Tableau de bord réalisé par Armel Izere, ingénieur — solutions IA &amp; digitales.</p>
+</div><script>
+const D = {"slug": "soleil-afrique", "name": "Au Soleil d'Afrique", "cur": "EUR", "menu": [{"n": "Assiette mixte Soleil d'Afrique", "p": 14, "d": "samoussa viande et végé, ailes de poulet, bananes, riz, sauce mafé et sauce yassa — l'assiette pour tout goûter."}, {"n": "Assiette mixte végétarienne", "p": 14, "d": "samoussas végétariens, falafel, bananes, riz, sauce mafé et sauce yassa."}, {"n": "Filet de tilapia", "p": 14, "d": "filet de tilapia servi avec riz, bananes et sauce yassa."}, {"n": "Tilapia entier", "p": 18, "d": "tilapia entier servi avec riz, bananes et sauce yassa."}, {"n": "Poulet mafé", "p": 12, "d": "cuisse de poulet, riz et sauce arachide — la sauce mafé."}, {"n": "Poulet yassa", "p": 12, "d": "cuisse de poulet, riz et oignons marinés dans du jus de citron."}, {"n": "Ailes de poulet — spécialité de la maison", "p": 10, "d": "5 pièces d'ailes de poulet, accompagnement riz et sauce mafé — la spécialité que les clients citent dans leurs avis."}, {"n": "Bananes plantain (portion)", "p": 5, "d": "bananes plantain frites, l'accompagnement classique."}, {"n": "Samoussas viande (5 pièces)", "p": 7, "d": "5 samoussas à la viande."}, {"n": "Samoussas végétariens (10 pièces)", "p": 7, "d": "10 samoussas végétariens."}, {"n": "Portion de riz", "p": 2, "d": "une portion de riz blanc."}, {"n": "Jus de gingembre", "p": 3, "d": "jus de gingembre frais, préparé maison"}, {"n": "Jus mango", "p": 2.5, "d": ""}, {"n": "Jus ananas", "p": 2.5, "d": ""}, {"n": "Jus multifruits", "p": 2.5, "d": ""}, {"n": "Coca-Cola 33 cl", "p": 2.5, "d": ""}, {"n": "Coca-Cola Zéro 33 cl", "p": 2.5, "d": ""}, {"n": "Fanta 33 cl", "p": 2.5, "d": ""}, {"n": "Eau plate", "p": 2, "d": ""}, {"n": "Eau pétillante", "p": 2, "d": ""}, {"n": "Duvel", "p": 4.5, "d": "bière blonde belge."}, {"n": "Chimay Bleu", "p": 4.5, "d": "bière trappiste belge."}, {"n": "Leffe Blonde", "p": 3.5, "d": ""}, {"n": "Leffe Brune", "p": 3.5, "d": ""}, {"n": "Blanche", "p": 3.5, "d": ""}, {"n": "Kriek", "p": 3.5, "d": ""}, {"n": "Jupiler 75 cl", "p": 7, "d": ""}, {"n": "Jupiler 25 cl", "p": 3, "d": ""}, {"n": "Vin rouge (bouteille)", "p": 15, "d": "vin rouge en bouteille."}, {"n": "Vin rosé (bouteille)", "p": 15, "d": "vin rosé en bouteille."}, {"n": "Vin blanc (bouteille)", "p": 15, "d": "vin blanc en bouteille."}]};
+const KEY = 'agent_ov_' + D.slug;
+let OV = {};
+try { OV = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { OV = {}; }
+const box = document.getElementById('items');
+function isJour(n){ return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes('jour'); }
+D.menu.forEach((m, i) => {
+  const div = document.createElement('div'); div.className = 'item';
+  let h = '<div class="nm">' + m.n + '</div><div class="row"><div class="grow"><label>Prix (' + (D.cur === 'EUR' ? '€' : '$') + ')</label><input type="number" step="0.01" min="0" id="p' + i + '" value="' + ((OV.price && OV.price[m.n] != null) ? OV.price[m.n] : (m.p != null ? m.p : '')) + '" placeholder="À confirmer"></div><label class="chk"><input type="checkbox" id="o' + i + '"' + ((OV.out && OV.out.indexOf(m.n) >= 0) ? ' checked' : '') + '> Épuisé aujourd\'hui</label></div>';
+  if (isJour(m.n)) h += '<label>Contenu / composition du jour</label><input type="text" id="d' + i + '" value="' + ((OV.desc && OV.desc[m.n]) ? OV.desc[m.n].replace(/"/g, '&quot;') : (m.d || '')) + '" placeholder="Ex. : salade d\'avocat, soupe de légumes…">';
+  div.innerHTML = h; box.appendChild(div);
+});
+document.getElementById('f_msg').value = OV.msg || '';
+const faqList = document.getElementById('faqList');
+function addFaq(q, a) {
+  const row = document.createElement('div'); row.className = 'item faqrow';
+  const l1 = document.createElement('label'); l1.textContent = 'Question du client (ou mots-clés, séparés par des virgules)'; row.appendChild(l1);
+  const iq = document.createElement('input'); iq.type = 'text'; iq.className = 'fq_q'; iq.value = q || ''; iq.placeholder = 'Ex. : terrasse, vous avez une terrasse ?'; row.appendChild(iq);
+  const l2 = document.createElement('label'); l2.textContent = 'La réponse de l\u2019agent (vos mots)'; row.appendChild(l2);
+  const ia = document.createElement('input'); ia.type = 'text'; ia.className = 'fq_a'; ia.value = a || ''; ia.placeholder = 'Ex. : Oui, une terrasse de 20 places, ouverte dès 17 h.'; row.appendChild(ia);
+  const del = document.createElement('button'); del.className = 'btn2'; del.textContent = 'Supprimer cette question'; del.onclick = () => row.remove(); row.appendChild(del);
+  faqList.appendChild(row);
+}
+if (OV.faq && OV.faq.length) OV.faq.forEach(f => addFaq(f.q, f.a)); else addFaq('', '');
+function save() {
+  const ov = { desc: {}, price: {}, out: [], msg: document.getElementById('f_msg').value.trim(), faq: [] };
+  document.querySelectorAll('.faqrow').forEach(r => { const q = r.querySelector('.fq_q').value.trim(); const a = r.querySelector('.fq_a').value.trim(); if (q && a) ov.faq.push({ q, a }); });
+  D.menu.forEach((m, i) => {
+    const pv = document.getElementById('p' + i).value;
+    if (pv !== '') ov.price[m.n] = parseFloat(pv);
+    const de = document.getElementById('d' + i);
+    if (de && de.value.trim() !== '') ov.desc[m.n] = de.value.trim();
+    if (document.getElementById('o' + i).checked) ov.out.push(m.n);
+  });
+  localStorage.setItem(KEY, JSON.stringify(ov));
+  const s = document.getElementById('saved'); s.style.display = 'block'; s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function resetAll() { localStorage.removeItem(KEY); location.reload(); }
+</script></body></html>
