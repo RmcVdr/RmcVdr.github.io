@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-28T05:21:00+00:00",
+ "generated_at": "2026-11-29T05:36:09+00:00",
  "run": {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "sources": [
    {
     "name": "BurundiJobs",
     "status": "OK",
-    "count": 5,
+    "count": 7,
     "error": null
    },
    {
@@ -23,9 +23,9 @@
    },
    {
     "name": "ARMP",
-    "status": "OK",
-    "count": 30,
-    "error": null
+    "status": "ECHEC",
+    "count": 0,
+    "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
    },
    {
     "name": "PNUD",
@@ -70,20 +70,20 @@
     "error": null
    }
   ],
-  "sources_ok": 8,
+  "sources_ok": 7,
   "sources_total": 11,
   "pdf": {
-   "downloaded": 2,
-   "cached": 31,
+   "downloaded": 12,
+   "cached": 0,
    "text_ok": 1,
-   "ocr_ok": 32,
+   "ocr_ok": 11,
    "ocr_failed": 0,
    "failed": 0,
    "failures": []
   },
-  "total_uniques": 69,
-  "nb_nouveaux": 7,
-  "nb_expires": 1
+  "total_uniques": 44,
+  "nb_nouveaux": 0,
+  "nb_expires": 3
  },
  "tenders": [
   {
@@ -23082,7 +23082,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Fourniture d un logiciel d archivage",
@@ -23293,7 +23293,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Appel d'offres pour la fourniture de fertilisants",
@@ -28537,7 +28537,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Avis d’appel d’offres National Ouvert relatif à la fourniture des produits phytosanitaires pour 60 centres de rayonnement communautaires.",
@@ -29280,7 +29280,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Un cabinet d'audit externe comptable et financier",
@@ -29501,7 +29501,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Recrutement des Sous Récipiendaires Projet Fond Mondial PNUD Subvention GC8",
@@ -29713,7 +29713,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Avis d’appel d’offres ouvert national de fourniture des aliments pour les porcins.",
@@ -31060,7 +31060,7 @@
    "province": null,
    "garantie_num": null,
    "dossier_num": null,
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "Fourniture des semences d’oignons rouge pour 60 centres de rayonnement communautaires",
@@ -46007,9 +46007,9 @@
   }
  ],
  "sends": {
-  "date": "2026-11-28",
-  "source_run": "run-2026-11-28.json",
-  "total_new": 7,
+  "date": "2026-11-29",
+  "source_run": "run-2026-11-29.json",
+  "total_new": 0,
   "entries": []
  },
  "matches": {
