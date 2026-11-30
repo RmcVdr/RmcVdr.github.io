@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-29T05:36:09+00:00",
+ "generated_at": "2026-11-30T05:19:39+00:00",
  "run": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "sources": [
    {
     "name": "BurundiJobs",
     "status": "OK",
-    "count": 7,
+    "count": 1,
     "error": null
    },
    {
@@ -23,14 +23,14 @@
    },
    {
     "name": "ARMP",
-    "status": "ECHEC",
-    "count": 0,
-    "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    "status": "OK",
+    "count": 30,
+    "error": null
    },
    {
     "name": "PNUD",
     "status": "OK",
-    "count": 5,
+    "count": 4,
     "error": null
    },
    {
@@ -61,7 +61,7 @@
     "name": "dgMarket",
     "status": "ECHEC",
     "count": 0,
-    "error": "RuntimeError: dgMarket non exploitable — https://www.dgmarket.com/: ChunkedEncodingError: Response ended prematurely ; https://www.dgmarket.com/tender/81690343: ChunkedEncodingError: Response ended prematurely"
+    "error": "RuntimeError: dgMarket non exploitable — https://www.dgmarket.com/: HTTP 403 ; https://www.dgmarket.com/tender/81690343: ChunkedEncodingError: Response ended prematurely"
    },
    {
     "name": "ReliefWeb",
@@ -70,20 +70,20 @@
     "error": null
    }
   ],
-  "sources_ok": 7,
+  "sources_ok": 8,
   "sources_total": 11,
   "pdf": {
-   "downloaded": 12,
-   "cached": 0,
-   "text_ok": 1,
-   "ocr_ok": 11,
+   "downloaded": 0,
+   "cached": 30,
+   "text_ok": 0,
+   "ocr_ok": 30,
    "ocr_failed": 0,
    "failed": 0,
    "failures": []
   },
-  "total_uniques": 44,
+  "total_uniques": 65,
   "nb_nouveaux": 0,
-  "nb_expires": 3
+  "nb_expires": 0
  },
  "tenders": [
   {
@@ -46007,8 +46007,8 @@
   }
  ],
  "sends": {
-  "date": "2026-11-29",
-  "source_run": "run-2026-11-29.json",
+  "date": "2026-11-30",
+  "source_run": "run-2026-11-30.json",
   "total_new": 0,
   "entries": []
  },
